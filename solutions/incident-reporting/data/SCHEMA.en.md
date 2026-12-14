@@ -9,9 +9,9 @@ The solution is built on **6 Dataverse tables**, all with the `hse_` prefix. The
 ```mermaid
 erDiagram
     hse_site ||--o{ hse_incident : "site"
-    hse_site ||--o{ hse_team : "site"
-    hse_site ||--o{ hse_exposurehours : "site"
-    hse_incident ||--o{ hse_personinvolved : "people"
+    hse_site ||--o{ hse_team : "team site"
+    hse_site ||--o{ hse_exposurehours : "exposure hours"
+    hse_incident ||--o{ hse_personinvolved : "people affected"
     hse_incident ||--o{ hse_correctiveaction : "actions"
 ```
 

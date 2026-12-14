@@ -9,9 +9,9 @@
 ```mermaid
 erDiagram
     hse_site ||--o{ hse_incident : "الموقع"
-    hse_site ||--o{ hse_team : "الموقع"
-    hse_site ||--o{ hse_exposurehours : "الموقع"
-    hse_incident ||--o{ hse_personinvolved : "الأشخاص"
+    hse_site ||--o{ hse_team : "موقع الفريق"
+    hse_site ||--o{ hse_exposurehours : "ساعات التعرض"
+    hse_incident ||--o{ hse_personinvolved : "الأشخاص المتأثرون"
     hse_incident ||--o{ hse_correctiveaction : "الإجراءات"
 ```
 
