@@ -18,9 +18,13 @@ Open-source tooling and ready-to-use templates around **Microsoft Power Platform
 - **A table of the open-source tools** around the platform, with their licences and last update.
 - **An explicit list of what costs money**, so you do not plan on something you assume is free.
 
+## Start from a complete solution
+
+If you want something that works end to end rather than scattered templates, there is a complete solution in [`solutions/incident-reporting/`](solutions/incident-reporting/README.md): 6 Dataverse tables, an eight-screen canvas app, 4 Power Automate flows, a Power BI report with its measures, and a beginner build guide in both languages. Every technical claim in it is linked to Microsoft's documentation in [`reference/VERIFICATION.md`](solutions/incident-reporting/reference/VERIFICATION.md).
+
 ## How to use it (3 steps)
 
-1. **Get a free developer account.** The Power Apps Developer Plan is free: a development environment, 2 GB of Dataverse and 750 automation runs a month. It is for learning and testing, **not production**.
+1. **Get a free trial account.** The free path today is the **30-day Power Apps trial**: it gives you Dataverse, premium connectors and Power Automate. (A Developer Plan account used to provision a developer environment automatically; that **stopped on 15 November 2026**, and existing unmanaged environments are suspended from 15 December 2026. Details in [`solutions/incident-reporting/guides/ENVIRONMENT-AND-COSTS-EN.md`](solutions/incident-reporting/guides/ENVIRONMENT-AND-COSTS-EN.md).)
 2. **Read the scenario closest to your work** in `use-cases/`, and look at the table list it needs.
 3. **Start from `templates/`:** the schema first, then the app, then the automation, then the dashboard.
 
@@ -84,6 +88,7 @@ Rule of thumb: before you promise a stakeholder a build, open the connector page
 | `tooling/` | Open-source tools grouped by discipline: ALM and pipelines, apps and Dataverse, Power BI, Copilot Studio, XrmToolBox |
 | `use-cases/` | Seven real HSE scenarios: what a Power Platform build looks like, which tables it needs, which open-source pieces help |
 | `templates/` | Starting points to try in a test environment: Dataverse schema (CSV), Power Fx formulas, Power Automate expressions, a Power BI theme and DAX measures, ALM files, inspection checklists |
+| `solutions/` | A **complete solution** for one scenario end to end: incident and near-miss reporting, with tables, an app, flows, a dashboard and a build guide |
 | `docs/` | A beginner guide from zero, and a detailed licensing explainer |
 | `resources/` | Free data sources and community resources, plus the paid list |
 

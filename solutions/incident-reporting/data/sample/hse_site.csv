@@ -1,0 +1,4 @@
+﻿hse_name,hse_code,hse_city,hse_manageremail,hse_isactive
+مصنع الإسكندرية,ALX-01,الإسكندرية,hse.manager.alx@example.com,Yes
+مستودع برج العرب,BRG-02,برج العرب,hse.manager.brg@example.com,Yes
+موقع العلمين,ALM-03,العلمين,hse.manager.alm@example.com,Yes

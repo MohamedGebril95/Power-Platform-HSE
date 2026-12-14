@@ -1,0 +1,69 @@
+table_schema,table_display_ar,table_display_en,column_schema,data_type,required,notes_ar,notes_en
+hse_site,الموقع,Site,hse_name,Text 100,Yes,الاسم اللي هيظهر في القايمة المنسدلة. هو العمود الأساسي للجدول.,Shown in the dropdown. This is the table's primary name column.
+hse_site,الموقع,Site,hse_code,Text 20,Yes,كود قصير (مثال ALX-01). بيتكتب في التقارير الورقية، فوجوده بيقرّب النظام من الواقع.,"Short code (for example ALX-01). Paper reports use it, so keeping it closes the gap with reality."
+hse_site,الموقع,Site,hse_city,Text 100,No,المدينة. مفيد في لوحة المؤشرات لو عندك مواقع في أكتر من محافظة.,City. Useful on the dashboard when sites span more than one governorate.
+hse_site,الموقع,Site,hse_manageremail,Text (Email) 200,No,إيميل مدير الموقع. الأتمتة بتستخدمه في التصعيد، فمش محتاج تدوّر على حد وقت الحادث.,"Site manager email. The escalation flow reads it, so nobody has to look a person up during an incident."
+hse_site,الموقع,Site,hse_isactive,Yes/No,Yes,اقفل الموقع بدل ما تمسحه. المسح بيكسر البلاغات القديمة المرتبطة بيه.,Deactivate instead of deleting. Deleting breaks the old reports linked to it.
+hse_team,أعضاء الفريق,Team member,hse_name,Text 100,Yes,اسم الشخص. العمود الأساسي.,Person's name. Primary column.
+hse_team,أعضاء الفريق,Team member,hse_email,Text (Email) 200,Yes,نفس الإيميل اللي بيدخل بيه على Power Apps. التطبيق بيقارنه بـ User().Email.,The same email they sign in to Power Apps with. The app compares it to User().Email.
+hse_team,أعضاء الفريق,Team member,hse_role,Choice hse_role,Yes,Reporter / Supervisor / HSE officer / Manager. ده اللي بيحدد الشاشات.,Reporter / Supervisor / HSE officer / Manager. This decides which screens appear.
+hse_team,أعضاء الفريق,Team member,hse_site,Lookup -> hse_site,No,الموقع الأساسي للشخص. سيبه فاضي لو بيغطي أكتر من موقع.,Their main site. Leave empty if they cover several.
+hse_team,أعضاء الفريق,Team member,hse_isactive,Yes/No,Yes,لو حد مشي، اقفله. الإيميل لسه موجود في البلاغات القديمة.,"If someone leaves, deactivate them. Their email stays on the old reports."
+hse_incident,بلاغ حادث أو near miss,Incident or near miss report,hse_title,Text 200,Yes,جملة واحدة تصف اللي حصل. العمود الأساسي، وهو اللي بيظهر في كل القوايم.,"One sentence describing what happened. Primary column, and what every list shows."
+hse_incident,بلاغ حادث أو near miss,Incident or near miss report,hse_number,Autonumber,Yes,الرقم اللي الناس هتتكلم بيه. صيغة مقترحة: INC-{DATETIMEUTC:yyyy}-{SEQNUM:4}.,The number people will quote. Suggested format: INC-{DATETIMEUTC:yyyy}-{SEQNUM:4}.
+hse_incident,بلاغ حادث أو near miss,Incident or near miss report,hse_type,Choice hse_incidenttype,Yes,حادث ولا near miss ولا فعل ولا حالة غير آمنة. الفرق ده هو أساس كل المؤشرات.,"Incident, near miss, unsafe act, or unsafe condition. This difference drives every metric."
+hse_incident,بلاغ حادث أو near miss,Incident or near miss report,hse_severity,Choice hse_severity,Yes,أشد حاجة حصلت فعلاً، مش أسوأ حاجة كان ممكن تحصل.,"What actually happened, not what could have happened."
+hse_incident,بلاغ حادث أو near miss,Incident or near miss report,hse_category,Choice hse_hazardcategory,Yes,نوع الخطر. ده اللي بيخليك تشوف النمط المتكرر بعد 6 شهور.,Hazard type. This is what lets you see the repeating pattern six months later.
+hse_incident,بلاغ حادث أو near miss,Incident or near miss report,hse_occurredon,Date and Time,Yes,وقت الحادث نفسه، مش وقت الإبلاغ.,"When it happened, not when it was reported."
+hse_incident,بلاغ حادث أو near miss,Incident or near miss report,hse_site,Lookup -> hse_site,Yes,الموقع.,The site.
+hse_incident,بلاغ حادث أو near miss,Incident or near miss report,hse_area,Text 100,No,المنطقة أو الخط جوه الموقع (مثال: خط التعبئة 2).,Area or line inside the site (for example: packing line 2).
+hse_incident,بلاغ حادث أو near miss,Incident or near miss report,hse_description,Multiline 4000,Yes,إيه اللي حصل بالتفصيل. ده أهم حقل في البلاغ.,"What happened, in detail. The most important field in the report."
+hse_incident,بلاغ حادث أو near miss,Incident or near miss report,hse_immediateaction,Multiline 2000,No,اللي اتعمل فوراً: إسعاف أولي، فصل الكهربا، تعطيل المعدة.,"What was done on the spot: first aid, isolation, stopping the machine."
+hse_incident,بلاغ حادث أو near miss,Incident or near miss report,hse_personsaffected,Whole number,No,عدد الناس المتأثرين. صفر مسموح ومفهوم في الـ near miss.,How many people were affected. Zero is normal for a near miss.
+hse_incident,بلاغ حادث أو near miss,Incident or near miss report,hse_losttime,Yes/No,No,هل فيه يوم عمل ضاع؟ ده اللي بيدخل في حساب LTIFR.,Did anyone lose a working day? This feeds the LTIFR calculation.
+hse_incident,بلاغ حادث أو near miss,Incident or near miss report,hse_dayslost,Whole number,No,عدد الأيام المفقودة.,Number of days lost.
+hse_incident,بلاغ حادث أو near miss,Incident or near miss report,hse_isrecordable,Yes/No,No,هل الحالة تُحسب ضمن الحالات المسجلة حسب معيار شركتك؟ القرار ده لصاحب الحل، مش للنظام.,"Does this count as a recordable case under your company's criteria? That is the owner's decision, not the system's."
+hse_incident,بلاغ حادث أو near miss,Incident or near miss report,hse_reporteremail,Text (Email) 200,Yes,إيميل اللي بلّغ، بيتكتب تلقائياً من جلسة الدخول. مخزّن كنص مش كـ lookup، والسبب مشروح في SCHEMA.,"Email of whoever reported, filled automatically from the signed-in session. Stored as text rather than a lookup; the reason is in SCHEMA."
+hse_incident,بلاغ حادث أو near miss,Incident or near miss report,hse_reportername,Text 100,No,اسم المبلّغ زي ما ظاهر في حسابه.,The reporter's display name.
+hse_incident,بلاغ حادث أو near miss,Incident or near miss report,hse_reporterphone,Text (Phone) 30,No,رقم للتواصل لو محتاج توضيح. مش إجباري.,A number to call for clarification. Optional.
+hse_incident,بلاغ حادث أو near miss,Incident or near miss report,hse_reportedon,Date and Time,Yes,وقت الإرسال. بيتحسب في التطبيق لحظة الحفظ.,When it was submitted. Set by the app at save time.
+hse_incident,بلاغ حادث أو near miss,Incident or near miss report,hse_status,Choice hse_incidentstatus,Yes,حالة البلاغ. الحركة بين القيم دي هي اللي بتوضح شغل المشرف.,Report status. Movement between these values is the supervisor's work made visible.
+hse_incident,بلاغ حادث أو near miss,Incident or near miss report,hse_triagedbyemail,Text (Email) 200,No,مين عمل المراجعة الأولية وامتى.,Who triaged it.
+hse_incident,بلاغ حادث أو near miss,Incident or near miss report,hse_triagedon,Date and Time,No,وقت المراجعة الأولية.,When triage happened.
+hse_incident,بلاغ حادث أو near miss,Incident or near miss report,hse_investigationduedate,Date Only,No,آخر ميعاد للتحقيق. التطبيق بيحطه + يومين افتراضياً، وده قرار تشغيلي تقدر تغيّره.,Investigation deadline. The app defaults to +2 days; that is an operational choice you can change.
+hse_incident,بلاغ حادث أو near miss,Incident or near miss report,hse_rootcause,Choice hse_rootcause,No,السبب الجذري بعد التحقيق.,Root cause after investigation.
+hse_incident,بلاغ حادث أو near miss,Incident or near miss report,hse_rootcausenotes,Multiline 4000,No,تفاصيل التحقيق والسبب الجذري.,Investigation detail and root cause reasoning.
+hse_incident,بلاغ حادث أو near miss,Incident or near miss report,hse_closedon,Date and Time,No,وقت الإقفال.,When it was closed.
+hse_incident,بلاغ حادث أو near miss,Incident or near miss report,hse_latitude,Decimal Number,No,خط العرض من موبايل المبلّغ لو وافق.,"Latitude from the reporter's phone, if they allow it."
+hse_incident,بلاغ حادث أو near miss,Incident or near miss report,hse_longitude,Decimal Number,No,خط الطول.,Longitude.
+hse_incident,بلاغ حادث أو near miss,Incident or near miss report,hse_photos,File,No,صور المكان. عمود File مش Image، لأن الـ File بياخد أكتر من ملف، وده اللي بتحتاجه في التحقيق.,"Photos of the scene. A File column, not Image, because File holds more than one file, which is what an investigation needs."
+hse_personinvolved,شخص متأثر,Person involved,hse_name,Text 100,Yes,اسم وصفي قصير (مثال: فني كهربا - وردية ب). العمود الأساسي.,"Short descriptive name (for example: electrician, shift B). Primary column."
+hse_personinvolved,شخص متأثر,Person involved,hse_incident,Lookup -> hse_incident,Yes,البلاغ اللي الشخص ده تابع له.,The report this person belongs to.
+hse_personinvolved,شخص متأثر,Person involved,hse_personname,Text 100,No,الاسم الكامل. خد بالك: ده بيانات شخصية، وليه صلاحيات مختلفة عن باقي الجدول.,Full name. This is personal data and needs different access than the rest of the table.
+hse_personinvolved,شخص متأثر,Person involved,hse_role,Choice hse_personrole,No,موظف / مقاول / زائر / سائق. المقاولين غالباً بيغيبوا من الإحصائيات، فخليها موجودة.,"Employee, contractor, visitor, driver. Contractors are usually missing from statistics; keep the field."
+hse_personinvolved,شخص متأثر,Person involved,hse_bodypart,Choice hse_bodypart,No,عضو الجسم المصاب.,Body part affected.
+hse_personinvolved,شخص متأثر,Person involved,hse_injurytype,Choice hse_injurytype,No,نوع الإصابة.,Injury type.
+hse_personinvolved,شخص متأثر,Person involved,hse_treatment,Choice hse_treatment,No,نوع العلاج اللي اتلقاه.,Treatment received.
+hse_personinvolved,شخص متأثر,Person involved,hse_dayslost,Whole number,No,أيام الغياب لهذا الشخص تحديداً.,Days lost for this person specifically.
+hse_personinvolved,شخص متأثر,Person involved,hse_returntowork,Date Only,No,تاريخ العودة للعمل.,Return-to-work date.
+hse_correctiveaction,إجراء تصحيحي,Corrective action,hse_title,Text 200,Yes,الإجراء المطلوب بجملة واحدة تبدأ بفعل. العمود الأساسي.,"The action, in one sentence starting with a verb. Primary column."
+hse_correctiveaction,إجراء تصحيحي,Corrective action,hse_incident,Lookup -> hse_incident,Yes,البلاغ اللي الإجراء ده ناتج عنه.,The report this action came from.
+hse_correctiveaction,إجراء تصحيحي,Corrective action,hse_actiontype,Choice hse_actiontype,Yes,هندسي / إداري / مهمات وقاية / تدريب / إجراء مكتوب. هرمية الضوابط مش رفاهية.,"Engineering, administrative, PPE, training, procedure. The hierarchy of controls is not decoration."
+hse_correctiveaction,إجراء تصحيحي,Corrective action,hse_priority,Choice hse_priority,Yes,Low / Medium / High / Critical.,Low / Medium / High / Critical.
+hse_correctiveaction,إجراء تصحيحي,Corrective action,hse_owneremail,Text (Email) 200,Yes,اللي هينفّذ. لازم يكون شخص واحد، مش إدارة.,"Who will do it. One person, not a department."
+hse_correctiveaction,إجراء تصحيحي,Corrective action,hse_ownername,Text 100,No,اسم المالك للعرض في القوايم.,Owner name for display in lists.
+hse_correctiveaction,إجراء تصحيحي,Corrective action,hse_duedate,Date Only,Yes,الميعاد المتفق عليه.,The agreed due date.
+hse_correctiveaction,إجراء تصحيحي,Corrective action,hse_status,Choice hse_actionstatus,Yes,Open / In progress / Completed / Verified closed / Reopened / Cancelled.,Open / In progress / Completed / Verified closed / Reopened / Cancelled.
+hse_correctiveaction,إجراء تصحيحي,Corrective action,hse_completedon,Date and Time,No,وقت ما المالك قال خلص.,When the owner said it was done.
+hse_correctiveaction,إجراء تصحيحي,Corrective action,hse_completionnotes,Multiline 2000,No,إيه اللي اتعمل بالظبط.,What exactly was done.
+hse_correctiveaction,إجراء تصحيحي,Corrective action,hse_evidence,File,No,دليل: صورة، محضر تدريب، فاتورة. من غير دليل الإجراء كلام.,"Evidence: a photo, a training record, an invoice. Without evidence an action is just words."
+hse_correctiveaction,إجراء تصحيحي,Corrective action,hse_verifiedbyemail,Text (Email) 200,No,مين أكد إن الإجراء اتنفذ فعلاً.,Who confirmed it was really done.
+hse_correctiveaction,إجراء تصحيحي,Corrective action,hse_verifiedon,Date and Time,No,وقت التأكيد.,When it was verified.
+hse_correctiveaction,إجراء تصحيحي,Corrective action,hse_verificationnotes,Multiline 2000,No,ملاحظات التأكيد أو سبب الرفض.,"Verification notes, or why it was rejected."
+hse_correctiveaction,إجراء تصحيحي,Corrective action,hse_lastremindedon,Date and Time,No,آخر مرة الأتمتة نبّهت المالك. بيمنع 5 إيميلات في نفس اليوم.,Last time the flow reminded the owner. Prevents five emails in one day.
+hse_exposurehours,ساعات التعرض الشهرية,Monthly exposure hours,hse_name,Text 100,Yes,وصف الصف (مثال: الإسكندرية - يناير 2026). العمود الأساسي.,Row description (for example: Alexandria - January 2026). Primary column.
+hse_exposurehours,ساعات التعرض الشهرية,Monthly exposure hours,hse_site,Lookup -> hse_site,Yes,الموقع.,The site.
+hse_exposurehours,ساعات التعرض الشهرية,Monthly exposure hours,hse_month,Date Only,Yes,أول يوم في الشهر.,First day of the month.
+hse_exposurehours,ساعات التعرض الشهرية,Monthly exposure hours,hse_hoursworked,Whole number,Yes,ساعات العمل الفعلية للموظفين.,Actual hours worked by employees.
+hse_exposurehours,ساعات التعرض الشهرية,Monthly exposure hours,hse_contractorhours,Whole number,No,ساعات المقاولين منفصلة، عشان تقدر تقرر تدخلهم في الحساب ولا لأ.,"Contractor hours kept separate, so you can decide whether they count."
+hse_exposurehours,ساعات التعرض الشهرية,Monthly exposure hours,hse_headcount,Whole number,No,متوسط عدد العاملين. مفيد في مؤشر الإبلاغ لكل 100 عامل.,Average headcount. Useful for a reports-per-100-workers indicator.

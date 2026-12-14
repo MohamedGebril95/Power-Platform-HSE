@@ -1,0 +1,190 @@
+// ============================================================
+// HSE incident reporting - DAX measures and calculated columns
+//
+// Every measure assumes the Dataverse tables were renamed in Power Query
+// to their schema names: hse_incident, hse_correctiveaction,
+// hse_exposurehours, hse_site, hse_team, hse_personinvolved.
+//
+// None of this has been executed against a real model. See
+// ../reference/VERIFICATION.md for what is documented and what is not.
+// ============================================================
+
+
+// ---------- Date table ----------
+// Create as a calculated table, then Mark as date table.
+
+Date =
+ADDCOLUMNS (
+    CALENDAR ( DATE ( 2025, 1, 1 ), DATE ( 2027, 12, 31 ) ),
+    "Year", YEAR ( [Date] ),
+    "MonthStart", DATE ( YEAR ( [Date] ), MONTH ( [Date] ), 1 ),
+    "Month", FORMAT ( [Date], "YYYY-MM" ),
+    "MonthName", FORMAT ( [Date], "MMMM" )
+)
+
+
+// ---------- Reporting volume ----------
+
+Total reports = COUNTROWS ( hse_incident )
+
+Incidents =
+CALCULATE ( COUNTROWS ( hse_incident ), hse_incident[hse_type] = "Incident" )
+
+Near misses =
+CALCULATE ( COUNTROWS ( hse_incident ), hse_incident[hse_type] = "Near miss" )
+
+// A healthy site reports more near misses than incidents. A site with
+// a ratio near zero is not safe; it is under-reporting.
+Near miss ratio = DIVIDE ( [Near misses], [Incidents] )
+
+Unsafe acts and conditions =
+CALCULATE (
+    COUNTROWS ( hse_incident ),
+    hse_incident[hse_type] IN { "Unsafe act", "Unsafe condition" }
+)
+
+
+// ---------- Injury rates ----------
+// The multiplier is a convention, not a law.
+// LTIFR here is per 1,000,000 hours (common in the UK, Australia, the Gulf).
+// TRIR here is per 200,000 hours (the US OSHA convention: 100 workers x 40 hours x 50 weeks).
+// Pick the one your regulator or client asks for, and say which one you used.
+
+Lost time cases =
+CALCULATE ( COUNTROWS ( hse_incident ), hse_incident[hse_losttime] = TRUE () )
+
+Recordable cases =
+CALCULATE ( COUNTROWS ( hse_incident ), hse_incident[hse_isrecordable] = TRUE () )
+
+Hours worked = SUM ( hse_exposurehours[hse_hoursworked] )
+
+Contractor hours = SUM ( hse_exposurehours[hse_contractorhours] )
+
+LTIFR = DIVIDE ( [Lost time cases] * 1000000, [Hours worked] )
+
+TRIR = DIVIDE ( [Recordable cases] * 200000, [Hours worked] )
+
+// Reports per 200,000 hours. Rising is usually good news: people are reporting.
+Reports per 200k hours = DIVIDE ( [Total reports] * 200000, [Hours worked] )
+
+Days since last lost time injury =
+VAR LastLTI =
+    CALCULATE (
+        MAX ( hse_incident[hse_occurredon] ),
+        hse_incident[hse_losttime] = TRUE ()
+    )
+RETURN
+    IF ( ISBLANK ( LastLTI ), BLANK (), DATEDIFF ( LastLTI, TODAY (), DAY ) )
+
+
+// ---------- Corrective actions ----------
+
+Actions total = COUNTROWS ( hse_correctiveaction )
+
+Open actions =
+CALCULATE (
+    COUNTROWS ( hse_correctiveaction ),
+    NOT hse_correctiveaction[hse_status] IN { "Verified closed", "Cancelled" }
+)
+
+Overdue actions =
+CALCULATE (
+    COUNTROWS ( hse_correctiveaction ),
+    hse_correctiveaction[hse_duedate] < TODAY (),
+    NOT hse_correctiveaction[hse_status] IN { "Verified closed", "Cancelled" }
+)
+
+Overdue share = DIVIDE ( [Overdue actions], [Open actions] )
+
+Actions awaiting verification =
+CALCULATE (
+    COUNTROWS ( hse_correctiveaction ),
+    hse_correctiveaction[hse_status] = "Completed"
+)
+
+Closed on time share =
+VAR ClosedActions =
+    FILTER (
+        hse_correctiveaction,
+        hse_correctiveaction[hse_status] IN { "Completed", "Verified closed" }
+    )
+VAR OnTime =
+    FILTER (
+        ClosedActions,
+        NOT ISBLANK ( hse_correctiveaction[hse_completedon] )
+            && hse_correctiveaction[hse_completedon] <= hse_correctiveaction[hse_duedate]
+    )
+RETURN
+    DIVIDE ( COUNTROWS ( OnTime ), COUNTROWS ( ClosedActions ) )
+
+Avg days to close =
+AVERAGEX (
+    FILTER (
+        hse_correctiveaction,
+        NOT ISBLANK ( hse_correctiveaction[hse_completedon] )
+    ),
+    DATEDIFF ( hse_correctiveaction[Created On], hse_correctiveaction[hse_completedon], DAY )
+)
+
+Median days to close =
+MEDIANX (
+    FILTER (
+        hse_correctiveaction,
+        NOT ISBLANK ( hse_correctiveaction[hse_completedon] )
+    ),
+    DATEDIFF ( hse_correctiveaction[Created On], hse_correctiveaction[hse_completedon], DAY )
+)
+
+// How much of the reporting leads to action. A report with no action
+// is a report that changed nothing.
+Reports with an action =
+CALCULATE (
+    DISTINCTCOUNT ( hse_correctiveaction[hse_incident] ),
+    NOT ISBLANK ( hse_correctiveaction[hse_incident] )
+)
+
+Share of reports with an action = DIVIDE ( [Reports with an action], [Total reports] )
+
+
+// ---------- Patterns ----------
+
+// Categories that appear more than once. These are the ones worth a
+// management review, because a single event is noise and a repeat is a system.
+Repeat categories =
+COUNTROWS (
+    FILTER (
+        VALUES ( hse_incident[hse_category] ),
+        CALCULATE ( COUNTROWS ( hse_incident ) ) > 1
+    )
+)
+
+// Reports closed without a root cause. A leading indicator of
+// investigations that were closed on paper.
+Investigations without a root cause =
+CALCULATE (
+    COUNTROWS ( hse_incident ),
+    hse_incident[hse_status] = "Closed",
+    hse_incident[hse_rootcause] = "Not determined"
+)
+
+
+// ---------- Calculated column: overdue aging bucket ----------
+// Add on hse_correctiveaction.
+
+AgeBucket =
+VAR DaysOverdue = DATEDIFF ( hse_correctiveaction[hse_duedate], TODAY (), DAY )
+RETURN
+    SWITCH (
+        TRUE (),
+        hse_correctiveaction[hse_status] IN { "Verified closed", "Cancelled" }, "Closed",
+        DaysOverdue <= 0, "Not due",
+        DaysOverdue <= 7, "1-7 days",
+        DaysOverdue <= 14, "8-14 days",
+        DaysOverdue <= 30, "15-30 days",
+        "30+ days"
+    )
+
+
+// ---------- Calculated column: report month ----------
+// Add on hse_incident so a slicer works without a date table.
+ReportMonth = DATE ( YEAR ( hse_incident[hse_occurredon] ), MONTH ( hse_incident[hse_occurredon] ), 1 )

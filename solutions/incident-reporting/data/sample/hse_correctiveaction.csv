@@ -1,0 +1,25 @@
+﻿hse_title,hse_incident_title,hse_actiontype,hse_priority,hse_owneremail,hse_ownername,hse_duedate,hse_status,hse_completedon,hse_verifiedbyemail,hse_verifiedon
+تدريب الوردية على رفع الأحمال,شوكة رافعة مرت قريبة من عامل مشي في الممر,Procedure or document,Critical,hse.officer@example.com,سارة فؤاد,2026-07-25,Completed,2026-08-03T09:00:00Z,,
+تحديث إجراء العمل المكتوب واعتماده,انزلاق على أرضية مبلولة قرب خط التعبئة,PPE,High,hse.officer@example.com,سارة فؤاد,2026-08-05,Completed,2026-08-07T09:00:00Z,,
+فحص دوري للوحات الكهربا,عامل لاحظ سلك عريان قبل اللمس,PPE,Medium,hse.supervisor.brg@example.com,كريم مصطفى,2026-11-06,Open,,,
+تدريب الوردية على رفع الأحمال,ماس كهربائي في لوحة توزيع فرعية,Administrative control,High,hse.supervisor.brg@example.com,كريم مصطفى,2026-12-05,Open,,,
+تحديث إجراء العمل المكتوب واعتماده,شوكة رافعة مرت قريبة من عامل مشي في الممر,Inspection or audit,High,hse.officer@example.com,سارة فؤاد,2026-10-16,Completed,2026-10-19T09:00:00Z,,
+تحديث إجراء العمل المكتوب واعتماده,عامل لاحظ سلك عريان قبل اللمس,Training,Low,hse.supervisor.alx@example.com,محمود عبد الرحمن,2026-12-14,In progress,,,
+إضافة لافتة أرضية مبلولة,شرارة من أعمال لحام قرب مواد قابلة للاشتعال,PPE,Medium,hse.supervisor.alx@example.com,محمود عبد الرحمن,2026-11-26,Verified closed,2026-12-03T09:00:00Z,hse.officer@example.com,2026-12-03T09:00:00Z
+تركيب حاجز ثابت حول منطقة الرفع,رائحة غاز في المخزن قبل بدء الوردية,Inspection or audit,Critical,hse.supervisor.alx@example.com,محمود عبد الرحمن,2026-12-14,Verified closed,2026-12-16T09:00:00Z,hse.officer@example.com,2026-12-16T09:00:00Z
+توفير مهمات وقاية إضافية,تسريب بسيط لمادة كيميائية من برميل,PPE,High,hse.officer@example.com,سارة فؤاد,2026-07-21,Verified closed,2026-07-18T09:00:00Z,hse.officer@example.com,2026-07-18T09:00:00Z
+تدريب الوردية على رفع الأحمال,شوكة رافعة مرت قريبة من عامل مشي في الممر,Procedure or document,Medium,hse.officer@example.com,سارة فؤاد,2026-08-07,In progress,,,
+توفير مهمات وقاية إضافية,رائحة غاز في المخزن قبل بدء الوردية,Procedure or document,Critical,hse.supervisor.alx@example.com,محمود عبد الرحمن,2026-12-04,Verified closed,2026-12-04T09:00:00Z,hse.officer@example.com,2026-12-04T09:00:00Z
+توفير مهمات وقاية إضافية,سقوط صندوق من رف عالي على الأرض جنب عامل,Inspection or audit,High,hse.officer@example.com,سارة فؤاد,2026-09-07,Completed,2026-09-16T09:00:00Z,,
+استبدال السلم التالف,شوكة رافعة مرت قريبة من عامل مشي في الممر,PPE,High,hse.officer@example.com,سارة فؤاد,2026-07-04,Open,,,
+استبدال السلم التالف,سقوط من سلم محمول على ارتفاع مترين,Inspection or audit,Critical,hse.supervisor.brg@example.com,كريم مصطفى,2026-11-11,Verified closed,2026-11-10T09:00:00Z,hse.officer@example.com,2026-11-10T09:00:00Z
+تركيب حاجز ثابت حول منطقة الرفع,عامل صعد سلم تالف ولاحظ الخلل قبل الطلوع,PPE,Medium,hse.officer@example.com,سارة فؤاد,2026-08-14,Completed,2026-08-11T09:00:00Z,,
+فحص دوري للوحات الكهربا,عامل صعد سلم تالف ولاحظ الخلل قبل الطلوع,PPE,High,hse.supervisor.alx@example.com,محمود عبد الرحمن,2026-07-19,Completed,2026-07-20T09:00:00Z,,
+تركيب حاجز ثابت حول منطقة الرفع,إصابة ظهر أثناء رفع كيس 25 كيلو يدوياً,Administrative control,Medium,hse.supervisor.alx@example.com,محمود عبد الرحمن,2026-07-15,Completed,2026-07-23T09:00:00Z,,
+استبدال السلم التالف,شوكة رافعة مرت قريبة من عامل مشي في الممر,Training,High,hse.supervisor.brg@example.com,كريم مصطفى,2026-11-16,Verified closed,2026-11-21T09:00:00Z,hse.officer@example.com,2026-11-21T09:00:00Z
+تركيب حاجز ثابت حول منطقة الرفع,شرارة من أعمال لحام قرب مواد قابلة للاشتعال,Administrative control,Low,hse.supervisor.alx@example.com,محمود عبد الرحمن,2026-11-07,Completed,2026-11-09T09:00:00Z,,
+تركيب حاجز ثابت حول منطقة الرفع,غطاء ماكينة مفتوح أثناء التشغيل,Inspection or audit,Medium,hse.supervisor.alx@example.com,محمود عبد الرحمن,2026-08-04,Verified closed,2026-08-10T09:00:00Z,hse.officer@example.com,2026-08-10T09:00:00Z
+تدريب الوردية على رفع الأحمال,رائحة غاز في المخزن قبل بدء الوردية,Engineering control,Low,hse.supervisor.alx@example.com,محمود عبد الرحمن,2026-09-06,Completed,2026-09-10T09:00:00Z,,
+تنظيف منطقة التخزين وإعادة ترتيبها,تسريب بسيط لمادة كيميائية من برميل,Engineering control,High,hse.supervisor.brg@example.com,كريم مصطفى,2026-12-23,Reopened,,,
+فحص دوري للوحات الكهربا,صندوق وقع جنب عامل ولم يلمسه,Inspection or audit,Low,hse.officer@example.com,سارة فؤاد,2026-12-18,In progress,,,
+فحص دوري للوحات الكهربا,شرارة من أعمال لحام قرب مواد قابلة للاشتعال,Administrative control,High,hse.officer@example.com,سارة فؤاد,2026-07-18,In progress,,,

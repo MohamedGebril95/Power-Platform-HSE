@@ -1,0 +1,89 @@
+choice_schema,value,sort_order
+hse_role,Reporter,1
+hse_role,Supervisor,2
+hse_role,HSE officer,3
+hse_role,Manager,4
+hse_incidenttype,Incident,1
+hse_incidenttype,Near miss,2
+hse_incidenttype,Unsafe act,3
+hse_incidenttype,Unsafe condition,4
+hse_severity,Near miss,1
+hse_severity,First aid,2
+hse_severity,Medical treatment,3
+hse_severity,Lost time,4
+hse_severity,Permanent or fatal,5
+hse_hazardcategory,Struck by or against,1
+hse_hazardcategory,Caught in or between,2
+hse_hazardcategory,Fall from height,3
+hse_hazardcategory,Slip trip or fall same level,4
+hse_hazardcategory,Manual handling,5
+hse_hazardcategory,Chemical exposure,6
+hse_hazardcategory,Electrical,7
+hse_hazardcategory,Hot work or fire,8
+hse_hazardcategory,Confined space,9
+hse_hazardcategory,Lifting operations,10
+hse_hazardcategory,Vehicle or mobile plant,11
+hse_hazardcategory,Pressure release,12
+hse_hazardcategory,Ergonomic,13
+hse_hazardcategory,Environment or housekeeping,14
+hse_hazardcategory,Other,15
+hse_incidentstatus,New,1
+hse_incidentstatus,Triage,2
+hse_incidentstatus,Investigating,3
+hse_incidentstatus,Actions open,4
+hse_incidentstatus,Awaiting verification,5
+hse_incidentstatus,Closed,6
+hse_incidentstatus,Rejected,7
+hse_rootcause,Not determined,1
+hse_rootcause,Human behaviour,2
+hse_rootcause,Equipment or material,3
+hse_rootcause,Procedure or method,4
+hse_rootcause,Environment or conditions,5
+hse_rootcause,Management system,6
+hse_personrole,Employee,1
+hse_personrole,Contractor,2
+hse_personrole,Visitor,3
+hse_personrole,Driver,4
+hse_personrole,Other,5
+hse_bodypart,Head,1
+hse_bodypart,Eye,2
+hse_bodypart,Face,3
+hse_bodypart,Hand or finger,4
+hse_bodypart,Arm,5
+hse_bodypart,Torso,6
+hse_bodypart,Back,7
+hse_bodypart,Leg,8
+hse_bodypart,Foot,9
+hse_bodypart,Multiple,10
+hse_bodypart,Not applicable,11
+hse_injurytype,No injury,1
+hse_injurytype,Cut or laceration,2
+hse_injurytype,Bruise or contusion,3
+hse_injurytype,Sprain or strain,4
+hse_injurytype,Fracture,5
+hse_injurytype,Burn,6
+hse_injurytype,Chemical exposure,7
+hse_injurytype,Amputation,8
+hse_injurytype,Other,9
+hse_treatment,None,1
+hse_treatment,First aid,2
+hse_treatment,Medical treatment,3
+hse_treatment,Hospital,4
+hse_treatment,Lost time,5
+hse_actiontype,Engineering control,1
+hse_actiontype,Administrative control,2
+hse_actiontype,PPE,3
+hse_actiontype,Training,4
+hse_actiontype,Procedure or document,5
+hse_actiontype,Inspection or audit,6
+hse_actiontype,Other,7
+hse_priority,Low,1
+hse_priority,Medium,2
+hse_priority,High,3
+hse_priority,Critical,4
+hse_actionstatus,Open,1
+hse_actionstatus,In progress,2
+hse_actionstatus,Completed,3
+hse_actionstatus,Verified closed,4
+hse_actionstatus,Reopened,5
+hse_actionstatus,Cancelled,6

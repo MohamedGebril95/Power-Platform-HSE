@@ -1,0 +1,3 @@
+# GitHub counts Power Fx files (.fx) as HLSL in the language bar, which is wrong.
+# Power Fx is not a programming language GitHub recognises, so exclude it from stats.
+*.fx linguist-detectable=false

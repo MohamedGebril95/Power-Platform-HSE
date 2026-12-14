@@ -1,0 +1,6 @@
+﻿hse_name,hse_email,hse_role,hse_site_code,hse_isactive
+محمود عبد الرحمن,hse.supervisor.alx@example.com,Supervisor,ALX-01,Yes
+سارة فؤاد,hse.officer@example.com,HSE officer,,Yes
+أحمد الشناوي,hse.manager@example.com,Manager,,Yes
+كريم مصطفى,hse.supervisor.brg@example.com,Supervisor,BRG-02,Yes
+هدى سليم,hse.reporter@example.com,Reporter,ALX-01,Yes
