@@ -1,0 +1,26 @@
+no,section_ar,section_en,item_ar,item_en,response,critical,reference
+1,قبل الإصدار,Before issue,اسم المقاول أو الفريق المنفذ والمسؤول,Contractor or crew name and responsible person,text,yes,
+2,قبل الإصدار,Before issue,وصف العمل والمعدات (لحام قطع تجليخ),Description of work and equipment (welding cutting grinding),text,yes,
+3,قبل الإصدار,Before issue,الموقع المحدد ورقم التصريح,Specific location and permit number,text,yes,
+4,قبل الإصدار,Before issue,بداية ونهاية صلاحية التصريح,Permit validity start and end,datetime,yes,
+5,التحضير,Preparation,المواد القابلة للاشتعال أزيلت من نطاق العمل,Combustible materials removed from the work area,yes_no_na,yes,local standard
+6,التحضير,Preparation,الأرضية والأسطح المحيطة مبللة أو مغطاة,Floor and surrounding surfaces wetted or covered,yes_no_na,no,
+7,التحضير,Preparation,ستائر أو حواجز لحام مانعة للشرر,Welding screens or spark guards in place,yes_no_na,yes,
+8,التحضير,Preparation,تهوية كافية أو شفط أبخرة,Adequate ventilation or fume extraction,yes_no_na,yes,
+9,معدات الإطفاء,Fire equipment,طفاية حريق مناسبة النوع في مكان العمل,Correct type of fire extinguisher at the work point,yes_no_na,yes,
+10,معدات الإطفاء,Fire equipment,خرطوم مياه أو مصدر إطفاء إضافي لو مطلوب,Fire hose or additional fire source where required,yes_no_na,no,local standard
+11,معدات الإطفاء,Fire equipment,كاشف دخان أو نظام إنذار معزول بإذن مكتوب,Smoke detector or alarm isolated only with written permission,yes_no_na,yes,
+12,المراقبة,Fire watch,مراقب حريق مخصص موجود أثناء العمل,Fire watch present during the work,yes_no_na,yes,
+13,المراقبة,Fire watch,المراقب لديه وسيلة إبلاغ فعّالة,Fire watch has a working means of raising the alarm,yes_no_na,yes,
+14,المراقبة,Fire watch,مراقبة ما بعد العمل لمدة يحددها التصريح,Post-work fire watch for the period stated on the permit,yes_no_na,yes,local standard
+15,المراقبة,Fire watch,إعادة فحص المنطقة قبل الإغلاق,Area re-checked before the permit is closed,yes_no_na,yes,
+16,الغازات والأسطوانات,Gas and cylinders,أسطوانات الغاز مثبتة ورأسية وبعيدة عن مصدر الحرارة,Cylinders secured upright and away from heat,yes_no_na,yes,
+17,الغازات والأسطوانات,Gas and cylinders,صمامات مانع رجوع اللهب مركبة,Flashback arrestors fitted,yes_no_na,yes,
+18,الغازات والأسطوانات,Gas and cylinders,لا تسريب في الخراطيم أو الوصلات,No leak at hoses or connections,yes_no_na,yes,
+19,العزل والطاقة,Isolation,الأجزاء الدوارة أو الكهربائية معزولة (LOTO) لو العمل قريب منها,Rotating or electrical parts isolated (LOTO) if work is near them,yes_no_na,yes,
+20,العزل والطاقة,Isolation,تصريح عزل منفصل موجود لو مطلوب,Separate isolation permit present where required,yes_no_na,no,
+21,الأشخاص,People,فني اللحام لديه شهادة سارية,Welder holds a valid certificate,yes_no_na,yes,
+22,الأشخاص,People,معدات الوقاية الشخصية كاملة (كمية لحام واقي وجه قفازات),Full PPE (welding mask face shield gloves),yes_no_na,yes,
+23,الإغلاق,Closure,المنطقة نظفت من الخبث والشرر,Area cleaned of slag and sparks,yes_no_na,yes,
+24,الإغلاق,Closure,المراقب أكد انتهاء فترة المراقبة,Fire watch confirmed the watch period ended,yes_no_na,yes,
+25,الإغلاق,Closure,التصريح أغلق بتوقيع المسؤول,Permit closed with the responsible person signature,text,yes,

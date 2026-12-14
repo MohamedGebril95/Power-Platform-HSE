@@ -1,0 +1,148 @@
+// ============================================================
+// hse-measures.dax
+// Safety measures with their definitions written beside them.
+// Read the definitions before using the numbers: TRIR and LTIFR are
+// only comparable when the definition of "recordable" and of "hours
+// worked" is the same everywhere in the organisation.
+//
+// ASSUMED MODEL (star schema)
+//   FactIncident : IncidentKey, DateKey, SiteKey, Type, Severity,
+//                  Recordable (bool), LostTime (bool), DaysLost
+//   FactHours    : DateKey, SiteKey, HoursWorked
+//   FactAction   : ActionKey, CreatedDate, ClosedDate, DueDate,
+//                  SiteKey, Status
+//   DimDate      : DateKey, Date, Year, Month, MonthName, YearMonth
+//   DimSite      : SiteKey, SiteCode, SiteName
+//
+// Mark DimDate as the date table before using any time intelligence.
+// ============================================================
+
+
+// ---------- base counts ----------
+
+Recordable Cases =
+CALCULATE ( COUNTROWS ( FactIncident ), FactIncident[Recordable] = TRUE )
+
+// Definition: cases that meet your written recordable criteria.
+// The common OSHA basis is death, days away, restricted work or
+// transfer, medical treatment beyond first aid, loss of consciousness,
+// or a significant injury diagnosed by a physician.
+
+Hours Worked = SUM ( FactHours[HoursWorked] )
+
+// Definition: hours actually worked by everyone exposed to the risk,
+// including contractors. Taken from payroll or timesheet data, never
+// estimated on the dashboard.
+
+Lost Time Injuries =
+CALCULATE ( COUNTROWS ( FactIncident ), FactIncident[LostTime] = TRUE )
+
+// Definition: cases where the person was away from work for at least
+// one full working day after the day of the injury.
+
+
+// ---------- rates ----------
+
+TRIR =
+VAR Cases = [Recordable Cases]
+VAR Hours = [Hours Worked]
+RETURN DIVIDE ( Cases * 200000, Hours )
+
+// Total recordable incident rate per 200,000 hours worked.
+// 200,000 = 100 workers x 40 hours x 50 weeks.
+
+LTIFR =
+DIVIDE ( [Lost Time Injuries] * 1000000, [Hours Worked] )
+
+// Lost time injury frequency rate per 1,000,000 hours worked.
+// Some organisations use 200,000 here; pick one and write it down.
+
+Days Lost = SUM ( FactIncident[DaysLost] )
+
+Severity Rate =
+DIVIDE ( [Days Lost] * 200000, [Hours Worked] )
+
+// Days lost per 200,000 hours worked.
+// Definition: calendar days away from work, counted from the day after
+// the injury.
+
+
+// ---------- leading indicators ----------
+
+Near Misses =
+CALCULATE ( COUNTROWS ( FactIncident ), FactIncident[Type] = "Near miss" )
+
+Near Miss Ratio =
+DIVIDE ( [Near Misses], COUNTROWS ( FactIncident ) )
+
+// Share of all reports that were near misses. A rising ratio is usually
+// good news: it means people report before an injury happens.
+
+
+// ---------- corrective actions ----------
+
+Open Actions =
+CALCULATE (
+    COUNTROWS ( FactAction ),
+    FactAction[Status] IN { "Open", "In progress", "Awaiting verification" }
+)
+
+Overdue Actions =
+CALCULATE (
+    COUNTROWS ( FactAction ),
+    FILTER (
+        FactAction,
+        FactAction[Status] IN { "Open", "In progress", "Awaiting verification" }
+            && FactAction[DueDate] < TODAY ()
+    )
+)
+
+Due Actions =
+CALCULATE ( COUNTROWS ( FactAction ), FactAction[DueDate] <= TODAY () )
+
+Closed Actions =
+CALCULATE (
+    COUNTROWS ( FactAction ),
+    NOT ISBLANK ( FactAction[ClosedDate] )
+)
+
+Action Closure Rate =
+DIVIDE ( [Closed Actions], [Due Actions] )
+
+// Definition: closed divided by everything that has come due.
+// Count closure from the verification date, not the owner's "done".
+
+Avg Action Closure Days =
+AVERAGEX (
+    FILTER ( FactAction, NOT ISBLANK ( FactAction[ClosedDate] ) ),
+    DATEDIFF ( FactAction[CreatedDate], FactAction[ClosedDate], DAY )
+)
+
+
+// ---------- communication measures ----------
+
+Days Since Last Lost Time Injury =
+VAR LastLTI =
+    CALCULATE ( MAX ( FactIncident[DateKey] ), FactIncident[LostTime] = TRUE )
+RETURN
+    IF ( ISBLANK ( LastLTI ), BLANK (), DATEDIFF ( LastLTI, TODAY (), DAY ) )
+
+// This is a communication measure, not a performance measure.
+// A long run without a lost time injury can also mean nobody reports.
+
+
+// ---------- period comparison ----------
+
+TRIR Previous Year =
+CALCULATE ( [TRIR], SAMEPERIODLASTYEAR ( DimDate[Date] ) )
+
+TRIR Change % =
+DIVIDE ( [TRIR] - [TRIR Previous Year], [TRIR Previous Year] )
+
+// Requires DimDate to be marked as the date table.
+
+
+// ---------- formatting note ----------
+// Display TRIR and LTIFR to two decimals, and always show the hours
+// worked next to them. A rate without its denominator invites
+// arguments you cannot win.

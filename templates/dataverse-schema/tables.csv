@@ -1,0 +1,17 @@
+table_ar,table_en,logical_name,purpose,owner_table,key_relationships
+المواقع,Sites,hse_site,كل موقع أو منشأة أو مشروع - أساس كل تحليل,,
+العاملون,Workers,hse_worker,كل شخص بيشتغل أو بيدخل الموقع: موظف أو مقاول,hse_site,hse_site (N:1) + hse_contractor (N:1)
+المقاولون,Contractors,hse_contractor,شركات المقاولات المعتمدة وتاريخ اعتمادها,,
+المعدات,Assets,hse_asset,المعدات والأصول اللي بتتفتش وبتتحاج كفاءة لتشغيلها,hse_site,hse_site (N:1)
+الحوادث,Near misses and incidents,hse_incident,سجل واحد لكل بلاغ: near miss أو إصابة أو تلف أو تسريب,hse_site,hse_site (N:1) + hse_worker (N:1) + hse_action (1:N)
+التفتيشات,Inspections,hse_inspection,رأس التفتيش: نوعه وموقعه ومنفذه ونتيجته,hse_site,hse_site (N:1) + hse_finding (1:N)
+الملاحظات,Inspection findings,hse_finding,بند واحد في التفتيش ونتيجته وحالته,hse_inspection,hse_inspection (N:1) + hse_action (N:1)
+المخاطر,Hazards,hse_hazard,خطر واحد بتقييمه وتحكماته,الخطر,hse_riskassessment (N:1) + hse_site (N:1)
+تقييم المخاطر,Risk assessments,hse_riskassessment,رأس التقييم: المهمة أو المنطقة وتاريخ المراجعة والاعتماد,hse_site,hse_site (N:1) + hse_hazard (1:N)
+تحليل سلامة العمل,Job safety analysis,hse_jsa,رأس الـ JSA: المهمة والفريق والاعتماد,hse_site,hse_jsastep (1:N) + hse_permit (1:N)
+خطوات JSA,JSA steps,hse_jsastep,خطوة من خطوات المهمة بمخاطرها وتحكماتها,hse_jsa,hse_jsa (N:1)
+تصاريح العمل,Permits to work,hse_permit,تصريح عمل بشروطه وصلاحيته وموافقاته,hse_site,hse_site (N:1) + hse_jsa (N:1) + hse_worker (N:1)
+الإجراءات التصحيحية,Corrective actions,hse_action,إجراء بمالك وميعاد ودليل إغلاق وتحقق,hse_worker,hse_incident (N:1) + hse_finding (N:1) + hse_worker (N:1)
+الدورات,Courses,hse_course,الدورة ومدة صلاحيتها ومن هي إلزامية له,,
+سجلات التدريب,Training records,hse_trainingrecord,حضور شخص لدورة ونتيجته وتاريخ انتهاء الشهادة,hse_worker,hse_worker (N:1) + hse_course (N:1)
+الكفاءة,Competency,hse_competency,مهارة أو مهمة معتمدة لشخص بمستوى وتاريخ انتهاء,hse_worker,hse_worker (N:1)

@@ -1,0 +1,117 @@
+# ============================================================
+# Export a solution and deploy it with Azure Pipelines
+#
+# Uses the Power Platform Build Tools extension
+# (microsoft/powerplatform-build-tools, MIT):
+#   https://github.com/microsoft/powerplatform-build-tools
+#
+# Install the extension on your Azure DevOps organisation first, then
+# create a service connection of type "Power Platform" for each
+# environment (for example hse-dev, hse-test). Task names and input
+# names below were checked against the extension's own task.json files.
+# The task version @2 is the one published on the marketplace; check
+# the extension page if yours differs.
+#
+# Never put a client secret in this file. Use a variable group backed
+# by Key Vault, or the service connection itself.
+# ============================================================
+
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - solutions/*
+
+variables:
+  - group: hse-powerplatform-secrets
+  - name: solutionName
+    value: HSEIncidents
+  - name: solutionFolder
+    value: $(Build.SourcesDirectory)/solutions/$(solutionName)
+
+stages:
+  - stage: Export
+    displayName: Export from dev
+    jobs:
+      - job: export
+        pool:
+          vmImage: windows-latest
+        steps:
+          - checkout: self
+            persistCredentials: true
+
+          - task: PowerPlatformToolInstaller@2
+            displayName: Install Power Platform CLI
+
+          - task: PowerPlatformWhoAmi@2
+            displayName: Who am I
+            inputs:
+              authenticationType: PowerPlatformSPN
+              PowerPlatformSPN: hse-dev
+
+          - task: PowerPlatformExportSolution@2
+            displayName: Export unmanaged solution
+            inputs:
+              authenticationType: PowerPlatformSPN
+              PowerPlatformSPN: hse-dev
+              SolutionName: $(solutionName)
+              SolutionOutputFile: $(Build.ArtifactStagingDirectory)/$(solutionName).zip
+              Managed: false
+              OverwriteLocalSolution: true
+
+          - task: PowerPlatformUnpackSolution@2
+            displayName: Unpack to text files
+            inputs:
+              SolutionInputFile: $(Build.ArtifactStagingDirectory)/$(solutionName).zip
+              SolutionTargetFolder: $(solutionFolder)
+              SolutionType: Unmanaged
+              OverwriteFiles: true
+
+          - script: |
+              git config user.name "powerplatform-bot"
+              git config user.email "powerplatform-bot@users.noreply.github.com"
+              git add solutions
+              git diff --quiet && git diff --staged --quiet || git commit -m "Export $(solutionName) from dev"
+              git push
+            displayName: Commit the unpacked solution
+
+  - stage: DeployTest
+    displayName: Deploy to test
+    dependsOn: Export
+    jobs:
+      - deployment: deployTest
+        environment: hse-test
+        pool:
+          vmImage: windows-latest
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+
+                - task: PowerPlatformToolInstaller@2
+                  displayName: Install Power Platform CLI
+
+                - task: PowerPlatformPackSolution@2
+                  displayName: Pack as managed
+                  inputs:
+                    SolutionSourceFolder: $(solutionFolder)
+                    SolutionOutputFile: $(Pipeline.Workspace)/$(solutionName)_managed.zip
+                    SolutionType: Managed
+
+                - task: PowerPlatformImportSolution@2
+                  displayName: Import into test
+                  inputs:
+                    authenticationType: PowerPlatformSPN
+                    PowerPlatformSPN: hse-test
+                    SolutionInputFile: $(Pipeline.Workspace)/$(solutionName)_managed.zip
+                    OverwriteUnmanagedCustomizations: true
+                    PublishCustomizationChanges: true
+
+                - task: PowerPlatformPublishCustomizations@2
+                  displayName: Publish customisations
+                  inputs:
+                    authenticationType: PowerPlatformSPN
+                    PowerPlatformSPN: hse-test

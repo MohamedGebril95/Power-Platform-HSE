@@ -1,0 +1,113 @@
+table,column,value,label_en,label_ar,sort
+hse_site,hse_type,plant,Plant,مصنع,1
+hse_site,hse_type,warehouse,Warehouse,مخزن,2
+hse_site,hse_type,construction_site,Construction site,موقع إنشاء,3
+hse_site,hse_type,office,Office,مكتب,4
+hse_site,hse_type,port,Port,ميناء,5
+hse_worker,hse_employmenttype,employee,Employee,موظف,1
+hse_worker,hse_employmenttype,contractor,Contractor,مقاول,2
+hse_worker,hse_employmenttype,visitor,Visitor,زائر,3
+hse_asset,hse_type,crane,Crane,رافعة,1
+hse_asset,hse_type,scaffold,Scaffold,سقالة,2
+hse_asset,hse_type,electrical_equipment,Electrical equipment,معدات كهربائية,3
+hse_asset,hse_type,vehicle,Vehicle,مركبة,4
+hse_asset,hse_type,hand_tool,Hand tool,عدة يدوية,5
+hse_asset,hse_type,fire_system,Fire system,نظام إطفاء,6
+hse_incident,hse_type,near_miss,Near miss,بلاغ وشيك (near miss),1
+hse_incident,hse_type,first_aid,First aid case,إسعاف أولي,2
+hse_incident,hse_type,medical_treatment,Medical treatment case,حالة علاج طبي,3
+hse_incident,hse_type,restricted_work,Restricted work case,تقييد عمل,4
+hse_incident,hse_type,lost_time,Lost time injury,إصابة معطلة,5
+hse_incident,hse_type,fatality,Fatality,وفاة,6
+hse_incident,hse_type,property_damage,Property damage,تلف ممتلكات,7
+hse_incident,hse_type,environmental_release,Environmental release,تسريب بيئي,8
+hse_incident,hse_status,new,New,جديد,1
+hse_incident,hse_status,investigating,Under investigation,تحت التحقيق,2
+hse_incident,hse_status,action_pending,Actions open,إجراءات مفتوحة,3
+hse_incident,hse_status,closed,Closed,مغلق,4
+hse_incident,hse_status,rejected,Rejected,مرفوض,5
+hse_inspection,hse_type,daily,Daily,يومي,1
+hse_inspection,hse_type,weekly,Weekly,أسبوعي,2
+hse_inspection,hse_type,monthly,Monthly,شهري,3
+hse_inspection,hse_type,audit,Audit,مراجعة,4
+hse_inspection,hse_type,spot_check,Spot check,تفتيش مفاجئ,5
+hse_inspection,hse_status,planned,Planned,مجدول,1
+hse_inspection,hse_status,in_progress,In progress,جاري,2
+hse_inspection,hse_status,completed,Completed,مكتمل,3
+hse_inspection,hse_status,overdue,Overdue,متأخر,4
+hse_finding,hse_result,compliant,Compliant,مطابق,1
+hse_finding,hse_result,non_compliant,Non compliant,غير مطابق,2
+hse_finding,hse_result,not_applicable,Not applicable,لا ينطبق,3
+hse_hazard,hse_hazardtype,physical,Physical,فيزيائي,1
+hse_hazard,hse_hazardtype,chemical,Chemical,كيميائي,2
+hse_hazard,hse_hazardtype,biological,Biological,بيولوجي,3
+hse_hazard,hse_hazardtype,ergonomic,Ergonomic,إرجونومي,4
+hse_hazard,hse_hazardtype,psychosocial,Psychosocial,نفسي واجتماعي,5
+hse_hazard,hse_hazardtype,electrical,Electrical,كهربائي,6
+hse_hazard,hse_hazardtype,mechanical,Mechanical,ميكانيكي,7
+hse_hazard,hse_hazardtype,environmental,Environmental,بيئي,8
+hse_hazard,hse_likelihood,1,Rare,نادر,1
+hse_hazard,hse_likelihood,2,Unlikely,غير محتمل,2
+hse_hazard,hse_likelihood,3,Possible,ممكن,3
+hse_hazard,hse_likelihood,4,Likely,محتمل,4
+hse_hazard,hse_likelihood,5,Almost certain,شبه مؤكد,5
+hse_hazard,hse_severity,1,Negligible,ضئيل,1
+hse_hazard,hse_severity,2,Minor,بسيط,2
+hse_hazard,hse_severity,3,Moderate,متوسط,3
+hse_hazard,hse_severity,4,Major,جسيم,4
+hse_hazard,hse_severity,5,Catastrophic,كارثي,5
+hse_hazard,hse_rating,low,Low,منخفض,1
+hse_hazard,hse_rating,medium,Medium,متوسط,2
+hse_hazard,hse_rating,high,High,مرتفع,3
+hse_hazard,hse_rating,unacceptable,Unacceptable,غير مقبول,4
+hse_hazard,hse_controllevel,elimination,Elimination,إزالة الخطر,1
+hse_hazard,hse_controllevel,substitution,Substitution,استبدال,2
+hse_hazard,hse_controllevel,engineering,Engineering control,تحكم هندسي,3
+hse_hazard,hse_controllevel,administrative,Administrative control,تحكم إداري,4
+hse_hazard,hse_controllevel,ppe,PPE,معدات وقاية شخصية,5
+hse_riskassessment,hse_status,draft,Draft,مسودة,1
+hse_riskassessment,hse_status,approved,Approved,معتمد,2
+hse_riskassessment,hse_status,review_due,Review due,يحتاج مراجعة,3
+hse_permit,hse_permittype,hot_work,Hot work,شغل ساخن,1
+hse_permit,hse_permittype,confined_space,Confined space entry,دخول مكان محصور,2
+hse_permit,hse_permittype,work_at_height,Work at height,عمل على ارتفاع,3
+hse_permit,hse_permittype,electrical_isolation,Electrical isolation,عزل كهربائي,4
+hse_permit,hse_permittype,excavation,Excavation,حفر,5
+hse_permit,hse_permittype,cold_work,Cold work,شغل بارد,6
+hse_permit,hse_status,draft,Draft,مسودة,1
+hse_permit,hse_status,awaiting_approval,Awaiting approval,في انتظار الموافقة,2
+hse_permit,hse_status,approved,Approved,معتمد,3
+hse_permit,hse_status,active,Active,ساري,4
+hse_permit,hse_status,closed,Closed,مغلق,5
+hse_permit,hse_status,expired,Expired,منتهي,6
+hse_permit,hse_status,rejected,Rejected,مرفوض,7
+hse_action,hse_source,incident,Incident,حادث,1
+hse_action,hse_source,inspection,Inspection,تفتيش,2
+hse_action,hse_source,audit,Audit,مراجعة,3
+hse_action,hse_source,permit,Permit,تصريح,4
+hse_action,hse_source,complaint,Complaint,شكوى,5
+hse_action,hse_source,training,Training,تدريب,6
+hse_action,hse_priority,low,Low,منخفضة,1
+hse_action,hse_priority,medium,Medium,متوسطة,2
+hse_action,hse_priority,high,High,عالية,3
+hse_action,hse_priority,critical,Critical,حرجة,4
+hse_action,hse_status,open,Open,مفتوح,1
+hse_action,hse_status,in_progress,In progress,قيد التنفيذ,2
+hse_action,hse_status,awaiting_verification,Awaiting verification,في انتظار التحقق,3
+hse_action,hse_status,closed,Closed,مغلق,4
+hse_action,hse_status,cancelled,Cancelled,ملغي,5
+hse_action,hse_effectiveness,yes,Yes,نعم,1
+hse_action,hse_effectiveness,no,No,لا,2
+hse_action,hse_effectiveness,unknown,Unknown,غير معروف,3
+hse_course,hse_type,induction,Induction,تمهيدي,1
+hse_course,hse_type,technical,Technical,تخصصي,2
+hse_course,hse_type,refresher,Refresher,إعادة تدريب,3
+hse_course,hse_type,first_aid,First aid,إسعاف أولي,4
+hse_course,hse_type,fire,Fire fighting,إطفاء,5
+hse_trainingrecord,hse_result,passed,Passed,ناجح,1
+hse_trainingrecord,hse_result,failed,Failed,راسب,2
+hse_trainingrecord,hse_result,pending,Pending,قيد الانتظار,3
+hse_competency,hse_level,training,Trainee,متدرب,1
+hse_competency,hse_level,supervised,Supervised,تحت الإشراف,2
+hse_competency,hse_level,competent,Competent,مؤهل,3
+hse_competency,hse_level,authorised,Authorised,مصرح,4

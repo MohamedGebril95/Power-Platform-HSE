@@ -1,0 +1,24 @@
+# بيانات اعتماد ومفاتيح: ممنوع تتسجل هنا
+.env
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+secrets/
+*.secret
+connection-strings.txt
+
+# ملفات الحلول المولّدة والضخمة
+*.zip
+*.msapp
+bin/
+obj/
+node_modules/
+dist/
+*.log
+.DS_Store
+Thumbs.db
+
+# بيانات عمل حقيقية: متحطش بيانات موظفين أو حوادث حقيقية في المستودع
+data/real/
+*.xlsx

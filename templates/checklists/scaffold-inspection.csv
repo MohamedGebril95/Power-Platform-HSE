@@ -1,0 +1,26 @@
+no,section_ar,section_en,item_ar,item_en,response,critical,reference
+1,الأساس والقاعدة,Foundation and base,الأرض تحت القواعد مستوية وقادرة على التحمل,Ground under the base plates is level and able to carry the load,yes_no_na,yes,manufacturer instructions
+2,الأساس والقاعدة,Foundation and base,قواعد قابلة للتعديل وبلا فراغات تحت أي قاعدة,Adjustable base plates with no gaps under any base,yes_no_na,yes,manufacturer instructions
+3,الأساس والقاعدة,Foundation and base,مانع انزلاق أو تثبيت مناسب في الأرض,Slip prevention or suitable fixing at ground level,yes_no_na,no,
+4,الهيكل,Structure,المسافات بين القوائم مطابقة لتصميم السقالة,Standard spacing matches the scaffold design,yes_no_na,yes,design drawing
+5,الهيكل,Structure,جميع الوصلات والأقفال محكمة ومركبة في مكانها,All couplers and locks tight and correctly positioned,yes_no_na,yes,
+6,الهيكل,Structure,السقالة مستوية ورأسية ولا تمايل واضح,Scaffold plumb and level with no visible lean,yes_no_na,yes,
+7,التدعيم,Bracing,تدعيم قُطري في الاتجاهين (طولي وعرضي),Diagonal bracing in both directions,yes_no_na,yes,design drawing
+8,التدعيم,Bracing,ربط بالمنشأ (ties) بالعدد المطلوب,Structure ties present in the required number,yes_no_na,yes,design drawing
+9,التدعيم,Bracing,لا تعديل في التدعيم أو الربط بدون اعتماد,No bracing or tie removed without approval,yes_no_na,yes,
+10,منصة العمل,Working platform,ألواح المنصة كاملة بلا فراغات أو ألواح مكسورة,Platform boards complete with no gaps or broken boards,yes_no_na,yes,
+11,منصة العمل,Working platform,ألواح مثبتة ضد الحركة أو الرفع,Boards secured against movement or lifting,yes_no_na,yes,
+12,منصة العمل,Working platform,عرض المنصة كافٍ للمهمة,Platform width adequate for the task,yes_no_na,yes,local standard
+13,الحماية من السقوط,Fall protection,سور علوي على الارتفاع المطلوب,Top guardrail at the required height,yes_no_na,yes,local standard
+14,الحماية من السقوط,Fall protection,سور أوسط وحاجز سفلي (toe board) موجودين,Mid rail and toe board present,yes_no_na,yes,
+15,الحماية من السقوط,Fall protection,نظام حبال أو شبكة لو الألواح مش كاملة,Fall arrest or netting where the platform is incomplete,yes_no_na,yes,
+16,الوصول,Access,سلم وصول مثبت وممتد فوق المنصة,Ladder access fixed and extending above the platform,yes_no_na,yes,
+17,الوصول,Access,ممنوع التسلق على الهيكل من الخارج,No climbing on the outside of the structure,yes_no_na,yes,
+18,الكهرباء,Electrical,مسافة آمنة من خطوط الكهرباء أو عزل مؤكد,Safe distance from power lines or confirmed isolation,yes_no_na,yes,local standard
+19,العلامات,Signage,بطاقة السقالة (tag) موجودة ومكتوب عليها الحالة والتاريخ,Scaffold tag present showing status and date,yes_no_na,yes,
+20,العلامات,Signage,ممنوع الاستخدام لو البطاقة حمراء أو منتهية,No use where the tag is red or expired,yes_no_na,yes,
+21,البيئة,Environment,الرياح والأحوال الجوية في الحدود المسموحة,Wind and weather within permitted limits,yes_no_na,yes,manufacturer instructions
+22,البيئة,Environment,المنطقة أسفل السقالة محظورة بشريط تحذيري,Area below the scaffold barricaded,yes_no_na,no,
+23,الأشخاص,People,العاملون لديهم تدريب وكفاءة سارية للعمل على ارتفاع,Workers hold current working-at-height training and competency,yes_no_na,yes,
+24,الأشخاص,People,معدات الوقاية الشخصية مستخدمة (خوذة حزام أمان),PPE in use - helmet and harness where required,yes_no_na,yes,
+25,الفحص,Inspection,فحص موثق قبل أول استخدام وبعد أي تعديل أو حادث,Documented inspection before first use and after any change or incident,yes_no_na,yes,local standard

@@ -1,0 +1,116 @@
+# ============================================================
+# Export a Power Platform solution and deploy it to a test environment
+#
+# Uses microsoft/powerplatform-actions (MIT):
+#   https://github.com/microsoft/powerplatform-actions
+# Action references @v1 and every input name below were checked
+# against the repository's own action.yml files.
+#
+# Required GitHub secrets (Settings -> Secrets and variables -> Actions):
+#   DEV_ENV_URL        https://your-dev.crm.dynamics.com
+#   TEST_ENV_URL       https://your-test.crm.dynamics.com
+#   CLIENT_ID          application (client) id of the app registration
+#   CLIENT_SECRET      its secret
+#   TENANT_ID          your tenant id
+#
+# The app registration needs System Administrator, or a custom
+# deployment role, on both environments. Never commit these values.
+# ============================================================
+
+name: Export and deploy solution
+
+on:
+  workflow_dispatch:
+    inputs:
+      solution_name:
+        description: Solution unique name
+        required: true
+        default: HSEIncidents
+  push:
+    branches: [main]
+    paths:
+      - 'solutions/**'
+
+env:
+  SOLUTION_NAME: ${{ github.event.inputs.solution_name || 'HSEIncidents' }}
+
+jobs:
+  export:
+    name: Export from dev and commit the unpacked solution
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: microsoft/powerplatform-actions/actions-install@v1
+
+      - name: Who am I
+        uses: microsoft/powerplatform-actions/who-am-i@v1
+        with:
+          environment-url: ${{ secrets.DEV_ENV_URL }}
+          app-id: ${{ secrets.CLIENT_ID }}
+          client-secret: ${{ secrets.CLIENT_SECRET }}
+          tenant-id: ${{ secrets.TENANT_ID }}
+
+      - name: Export unmanaged solution
+        uses: microsoft/powerplatform-actions/export-solution@v1
+        with:
+          environment-url: ${{ secrets.DEV_ENV_URL }}
+          app-id: ${{ secrets.CLIENT_ID }}
+          client-secret: ${{ secrets.CLIENT_SECRET }}
+          tenant-id: ${{ secrets.TENANT_ID }}
+          solution-name: ${{ env.SOLUTION_NAME }}
+          solution-output-file: out/${{ env.SOLUTION_NAME }}.zip
+          managed: false
+          overwrite: true
+
+      - name: Unpack to text files
+        uses: microsoft/powerplatform-actions/unpack-solution@v1
+        with:
+          solution-file: out/${{ env.SOLUTION_NAME }}.zip
+          solution-folder: solutions/${{ env.SOLUTION_NAME }}
+          solution-type: Unmanaged
+          overwrite-files: true
+
+      - name: Commit the diff
+        run: |
+          git config user.name "powerplatform-bot"
+          git config user.email "powerplatform-bot@users.noreply.github.com"
+          git add solutions/
+          git diff --quiet && git diff --staged --quiet || git commit -m "Export ${{ env.SOLUTION_NAME }} from dev"
+          git push
+
+  deploy:
+    name: Pack and import into test
+    needs: export
+    runs-on: windows-latest
+    environment: test
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: microsoft/powerplatform-actions/actions-install@v1
+
+      - name: Pack as managed
+        uses: microsoft/powerplatform-actions/pack-solution@v1
+        with:
+          solution-file: out/${{ env.SOLUTION_NAME }}_managed.zip
+          solution-folder: solutions/${{ env.SOLUTION_NAME }}
+          solution-type: Managed
+
+      - name: Import into test
+        uses: microsoft/powerplatform-actions/import-solution@v1
+        with:
+          environment-url: ${{ secrets.TEST_ENV_URL }}
+          app-id: ${{ secrets.CLIENT_ID }}
+          client-secret: ${{ secrets.CLIENT_SECRET }}
+          tenant-id: ${{ secrets.TENANT_ID }}
+          solution-file: out/${{ env.SOLUTION_NAME }}_managed.zip
+          force-overwrite: true
+          publish-changes: true
+
+      - name: Publish customisations
+        uses: microsoft/powerplatform-actions/publish-solution@v1
+        with:
+          environment-url: ${{ secrets.TEST_ENV_URL }}
+          app-id: ${{ secrets.CLIENT_ID }}
+          client-secret: ${{ secrets.CLIENT_SECRET }}
+          tenant-id: ${{ secrets.TENANT_ID }}

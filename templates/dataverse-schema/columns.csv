@@ -1,0 +1,141 @@
+table,column_ar,column_en,logical_name,type,required,notes
+hse_site,الاسم,Site name,hse_name,Text,Yes,
+hse_site,الكود,Site code,hse_code,Text,Yes,كود قصير ثابت - يستخدم في التقارير والتقارير المالية
+hse_site,النوع,Site type,hse_type,Choice,Yes,مصنع - مخزن - موقع إنشاء - مكتب - ميناء
+hse_site,الدولة,Country,hse_country,Text,No,
+hse_site,مدير الموقع,Site manager,hse_manager,Lookup (hse_worker),No,
+hse_site,نشط,Active,hse_active,Yes/No,Yes,افتراضي نعم
+hse_worker,الاسم,Name,hse_name,Text,Yes,
+hse_worker,الرقم الوظيفي,Employee number,hse_employeeno,Text,No,
+hse_worker,الوظيفة,Job title,hse_jobtitle,Text,No,
+hse_worker,الموقع,Site,hse_site,Lookup (hse_site),No,
+hse_worker,نوع العمالة,Employment type,hse_employmenttype,Choice,Yes,موظف - مقاول - زائر
+hse_worker,المقاول,Contractor,hse_contractor,Lookup (hse_contractor),No,
+hse_worker,تاريخ التعيين,Hire date,hse_hiredate,Date only,No,
+hse_worker,نشط,Active,hse_active,Yes/No,Yes,
+hse_contractor,الاسم,Contractor name,hse_name,Text,Yes,
+hse_contractor,جهة الاتصال,Contact person,hse_contact,Text,No,
+hse_contractor,الهاتف,Phone,hse_phone,Text,No,
+hse_contractor,معتمد,Approved,hse_approved,Yes/No,Yes,
+hse_contractor,تاريخ انتهاء الاعتماد,Approval expiry,hse_approvalexpiry,Date only,No,
+hse_asset,الاسم,Asset name,hse_name,Text,Yes,
+hse_asset,الكود,Tag,hse_tag,Text,Yes,
+hse_asset,النوع,Asset type,hse_type,Choice,No,رافعة - سقالة - معدات كهربائية - مركبة - عدة يدوية - نظام إطفاء
+hse_asset,الموقع,Site,hse_site,Lookup (hse_site),Yes,
+hse_asset,آخر تفتيش,Last inspection,hse_lastinspection,Date only,No,
+hse_asset,التفتيش القادم,Next inspection,hse_nextinspection,Date only,No,
+hse_incident,رقم البلاغ,Incident number,hse_number,AutoNumber,Yes,
+hse_incident,النوع,Incident type,hse_type,Choice,Yes,يشمل near miss - القيم في choices.csv
+hse_incident,تاريخ الوقوع,Occurred on,hse_occurredon,Date and time,Yes,وقت الحدوث مش وقت البلاغ
+hse_incident,تاريخ البلاغ,Reported on,hse_reportedon,Date and time,Yes,افتراضي وقت الإنشاء
+hse_incident,الموقع,Site,hse_site,Lookup (hse_site),Yes,
+hse_incident,الشخص,Person,hse_person,Lookup (hse_worker),No,
+hse_incident,الوصف,Description,hse_description,Multiline text,Yes,
+hse_incident,الخطورة المحتملة,Potential severity,hse_severity,Choice,Yes,
+hse_incident,مسجل؟,Recordable,hse_recordable,Yes/No,No,قرار بشري موثق - شوف تعريفكم
+hse_incident,أيام الغياب,Days lost,hse_dayslost,Whole number,No,
+hse_incident,السبب المباشر,Immediate cause,hse_immediaterootcause,Text,No,
+hse_incident,يحتاج تحقيق,Investigation required,hse_investigationrequired,Yes/No,No,
+hse_incident,ميعاد التحقيق,Investigation due,hse_investigationdue,Date only,No,
+hse_incident,الحالة,Status,hse_status,Choice,Yes,
+hse_incident,سبب الرفض,Rejection reason,hse_rejectionreason,Multiline text,No,إلزامي لو الحالة مرفوض
+hse_incident,الصورة,Photo,hse_photo,File,No,
+hse_incident,خط العرض,Latitude,hse_latitude,Decimal,No,
+hse_incident,خط الطول,Longitude,hse_longitude,Decimal,No,
+hse_incident,تاريخ الإغلاق,Closed on,hse_closedon,Date and time,No,
+hse_inspection,رقم التفتيش,Inspection number,hse_number,AutoNumber,Yes,
+hse_inspection,النوع,Inspection type,hse_type,Choice,Yes,يومي - أسبوعي - شهري - مراجعة - مفاجئ
+hse_inspection,الموقع,Site,hse_site,Lookup (hse_site),Yes,
+hse_inspection,المنفذ,Inspector,hse_inspector,Lookup (hse_worker),Yes,
+hse_inspection,التاريخ,Date,hse_date,Date only,Yes,
+hse_inspection,القائمة,Checklist used,hse_checklist,Text,No,اسم القائمة من مجلد checklists
+hse_inspection,الحالة,Status,hse_status,Choice,Yes,مجدول - جاري - مكتمل - متأخر
+hse_inspection,النتيجة بالنسبة المئوية,Score,hse_score,Whole number,No,نسبة البنود المطابقة - لا تحسب لا ينطبق
+hse_inspection,تاريخ الاستحقاق,Due date,hse_duedate,Date only,No,
+hse_finding,البند,Item,hse_item,Text,Yes,
+hse_finding,النتيجة,Result,hse_result,Choice,Yes,مطابق - غير مطابق - لا ينطبق
+hse_finding,الخطورة,Severity,hse_severity,Choice,No,
+hse_finding,الموقع المحدد,Specific location,hse_location,Text,No,
+hse_finding,التفتيش,Inspection,hse_inspection,Lookup (hse_inspection),Yes,
+hse_finding,الصورة,Photo,hse_photo,File,No,إلزامي عمليًا عند غير مطابق
+hse_finding,الإجراء الناتج,Generated action,hse_action,Lookup (hse_action),No,
+hse_riskassessment,العنوان,Title,hse_title,Text,Yes,
+hse_riskassessment,الموقع,Site,hse_site,Lookup (hse_site),Yes,
+hse_riskassessment,المهمة أو المنطقة,Task or area,hse_task,Text,Yes,
+hse_riskassessment,المقيّم,Assessor,hse_assessor,Lookup (hse_worker),Yes,
+hse_riskassessment,التاريخ,Date,hse_date,Date only,Yes,
+hse_riskassessment,تاريخ المراجعة,Review date,hse_reviewdate,Date only,Yes,إلزامي
+hse_riskassessment,المعتمد,Approved by,hse_approvedby,Lookup (hse_worker),No,
+hse_riskassessment,تاريخ الاعتماد,Approved on,hse_approvedon,Date only,No,
+hse_riskassessment,الحالة,Status,hse_status,Choice,Yes,مسودة - معتمد - يحتاج مراجعة
+hse_hazard,التقييم,Risk assessment,hse_riskassessment,Lookup (hse_riskassessment),Yes,
+hse_hazard,وصف الخطر,Hazard description,hse_description,Multiline text,Yes,
+hse_hazard,نوع الخطر,Hazard type,hse_hazardtype,Choice,Yes,
+hse_hazard,الاحتمالية,Likelihood,hse_likelihood,Choice,Yes,من 1 إلى 5
+hse_hazard,الشدة,Severity,hse_severity,Choice,Yes,من 1 إلى 5
+hse_hazard,الدرجة,Score,hse_score,Whole number,No,محسوب - الاحتمالية × الشدة
+hse_hazard,التصنيف,Rating,hse_rating,Choice,No,محسوب من الدرجة
+hse_hazard,التحكمات الحالية,Current controls,hse_controls,Multiline text,No,
+hse_hazard,مستوى التحكم,Control level,hse_controllevel,Choice,No,هرم التحكمات
+hse_hazard,الاحتمالية المتبقية,Residual likelihood,hse_residuallikelihood,Choice,No,
+hse_hazard,الشدة المتبقية,Residual severity,hse_residualseverity,Choice,No,
+hse_hazard,الموقع,Site,hse_site,Lookup (hse_site),No,
+hse_hazard,مسؤول الخطر,Hazard owner,hse_owner,Lookup (hse_worker),No,
+hse_hazard,تاريخ المراجعة,Review date,hse_reviewdate,Date only,No,
+hse_jsa,العنوان,Title,hse_title,Text,Yes,
+hse_jsa,المهمة,Task,hse_task,Text,Yes,
+hse_jsa,الموقع,Site,hse_site,Lookup (hse_site),Yes,
+hse_jsa,المعد,Prepared by,hse_preparedby,Lookup (hse_worker),Yes,
+hse_jsa,التاريخ,Date,hse_date,Date only,Yes,
+hse_jsa,المعتمد,Approved by,hse_approvedby,Lookup (hse_worker),No,
+hse_jsa,تاريخ الاعتماد,Approved on,hse_approvedon,Date only,No,
+hse_jsastep,تحليل سلامة العمل,JSA,hse_jsa,Lookup (hse_jsa),Yes,
+hse_jsastep,رقم الخطوة,Step number,hse_stepno,Whole number,Yes,
+hse_jsastep,الخطوة,Step description,hse_stepdescription,Multiline text,Yes,
+hse_jsastep,الخطر,Hazard,hse_hazarddescription,Multiline text,No,
+hse_jsastep,التحكمات,Controls,hse_controls,Multiline text,No,
+hse_jsastep,المسؤول,Responsible,hse_responsible,Text,No,
+hse_permit,رقم التصريح,Permit number,hse_number,AutoNumber,Yes,
+hse_permit,النوع,Permit type,hse_permittype,Choice,Yes,
+hse_permit,الموقع,Site,hse_site,Lookup (hse_site),Yes,
+hse_permit,مقدم الطلب,Requested by,hse_requestedby,Lookup (hse_worker),Yes,
+hse_permit,المهمة,Task,hse_task,Text,Yes,
+hse_permit,تحليل سلامة العمل,JSA,hse_jsa,Lookup (hse_jsa),No,
+hse_permit,صالح من,Valid from,hse_validfrom,Date and time,Yes,
+hse_permit,صالح إلى,Valid to,hse_validto,Date and time,Yes,
+hse_permit,الشروط,Conditions,hse_conditions,Multiline text,Yes,كل شرط في سطر مع حالة التحقق
+hse_permit,الحالة,Status,hse_status,Choice,Yes,
+hse_permit,معتمد من,Approved by,hse_approvedby,Lookup (hse_worker),No,
+hse_permit,تاريخ الاعتماد,Approved on,hse_approvedon,Date and time,No,
+hse_permit,أغلق بواسطة,Closed by,hse_closedby,Lookup (hse_worker),No,
+hse_permit,تاريخ الإغلاق,Closed on,hse_closedon,Date and time,No,
+hse_action,الإجراء,Action,hse_description,Multiline text,Yes,
+hse_action,المصدر,Source,hse_source,Choice,Yes,
+hse_action,الحادث,Incident,hse_incident,Lookup (hse_incident),No,
+hse_action,الملاحظة,Finding,hse_finding,Lookup (hse_finding),No,
+hse_action,المالك,Owner,hse_owner,Lookup (hse_worker),Yes,شخص واحد مسؤول
+hse_action,تاريخ الاستحقاق,Due date,hse_duedate,Date only,Yes,
+hse_action,الأولوية,Priority,hse_priority,Choice,Yes,
+hse_action,الحالة,Status,hse_status,Choice,Yes,
+hse_action,دليل الإغلاق,Evidence,hse_evidence,Multiline text,No,
+hse_action,مرفق الدليل,Evidence file,hse_evidencefile,File,No,
+hse_action,تحقق بواسطة,Verified by,hse_verifiedby,Lookup (hse_worker),No,
+hse_action,تاريخ التحقق,Verified on,hse_verifiedon,Date only,No,
+hse_action,فعال؟,Effective,hse_effectiveness,Choice,No,نعم - لا - غير معروف
+hse_action,تاريخ الإغلاق,Closed on,hse_closedon,Date only,No,
+hse_course,الدورة,Course name,hse_name,Text,Yes,
+hse_course,النوع,Course type,hse_type,Choice,No,تمهيدي - تخصصي - إعادة تدريب - إسعاف أولي - إطفاء
+hse_course,مدة الصلاحية بالأشهر,Validity in months,hse_validitymonths,Whole number,Yes,صفر يعني بدون انتهاء
+hse_course,إلزامية لمن,Mandatory for,hse_mandatoryfor,Text,No,
+hse_trainingrecord,العامل,Worker,hse_worker,Lookup (hse_worker),Yes,
+hse_trainingrecord,الدورة,Course,hse_course,Lookup (hse_course),Yes,
+hse_trainingrecord,تاريخ الحضور,Attended on,hse_attendedon,Date only,Yes,
+hse_trainingrecord,النتيجة,Result,hse_result,Choice,No,ناجح - راسب - قيد الانتظار
+hse_trainingrecord,تاريخ الانتهاء,Expiry,hse_expiryon,Date only,No,محسوب - تاريخ الحضور + مدة الصلاحية
+hse_trainingrecord,الشهادة,Certificate,hse_certificate,File,No,
+hse_competency,العامل,Worker,hse_worker,Lookup (hse_worker),Yes,
+hse_competency,المهارة أو المهمة,Skill or task,hse_skill,Text,Yes,
+hse_competency,المستوى,Level,hse_level,Choice,Yes,متدرب - تحت الإشراف - مؤهل - مصرح
+hse_competency,المعتمد,Approved by,hse_approvedby,Lookup (hse_worker),Yes,
+hse_competency,تاريخ الاعتماد,Approved on,hse_approvedon,Date only,Yes,
+hse_competency,تاريخ الانتهاء,Expiry,hse_expiryon,Date only,No,
