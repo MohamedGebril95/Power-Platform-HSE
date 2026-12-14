@@ -2,6 +2,8 @@
 
 [العربية](README.md) | [English](README.en.md)
 
+> **Note:** these files are written and reviewed, but **they have never been run against a real Power Platform environment**. Try them in a test environment before any serious use.
+
 Three formulas covering the most repeated HSE logic. They are written against the schema in `../dataverse-schema/`; the control names inside are examples to match to your screen.
 
 | File | Contents |
@@ -16,3 +18,4 @@ Three formulas covering the most repeated HSE logic. They are written against th
 2. **Delegation:** on a large table (thousands of rows) some `Filter` calls are not sent to the server and only search the rows already loaded. Watch for the blue warning in the formula bar, and do not trust a count you have not checked.
 3. **These are starting points.** Try them in a test environment and see the result yourself before putting them in an app people use.
 4. **No credentials and no environment URLs inside.** If an app needs your environment URL, keep it in a solution environment variable, not in code.
+

@@ -4,9 +4,39 @@
 
 Open-source tooling and ready-to-use templates around **Microsoft Power Platform** (Power Apps, Power Automate, Power BI, Copilot Studio), and how to apply them to **health, safety and environment (HSE)** work: incident and near-miss reporting, inspections and audits, risk assessment and JSA, permit to work, corrective actions, training and competency records, and safety dashboards.
 
+## Who this is for
+
+- **A safety officer, site supervisor or HSE engineer** whose work still lives in Excel and paper, who wants a system that runs on Power Platform.
+- **Anyone asked to build an incident, inspection or permit system** on Power Platform, who needs to start from a schema and templates rather than a blank page.
+- **A complete beginner** in both fields, who wants to see what a build actually looks like before opening a tool.
+
+## What you get
+
+- **Seven HSE scenarios** in detail: what the Power Platform build looks like, which tables it needs, which open-source pieces help.
+- **A Dataverse schema for 16 tables** as CSV, ready to start from.
+- **Templates**: Power Fx formulas, Power Automate expressions, DAX measures and a Power BI theme, GitHub Actions and Azure Pipelines files, and inspection, permit and JSA checklists.
+- **A table of the open-source tools** around the platform, with their licences and last update.
+- **An explicit list of what costs money**, so you do not plan on something you assume is free.
+
+## How to use it (3 steps)
+
+1. **Get a free developer account.** The Power Apps Developer Plan is free: a development environment, 2 GB of Dataverse and 750 automation runs a month. It is for learning and testing, **not production**.
+2. **Read the scenario closest to your work** in `use-cases/`, and look at the table list it needs.
+3. **Start from `templates/`:** the schema first, then the app, then the automation, then the dashboard.
+
+If GitHub or Power Platform are new to you, start with [`docs/BEGINNER-GUIDE-EN.md`](docs/BEGINNER-GUIDE-EN.md).
+
+> ### Read this before using any template
+>
+> **The templates here (Power Fx, DAX, Power Automate and the pipeline files) are written and reviewed line by line, but they have never been run against a real Power Platform environment.** Treat them as a starting point to test yourself in a trial environment, not as production-ready code.
+>
+> If you try a template on a real environment, whether it worked or not, open an issue and say what happened. That is the most useful contribution to this repository right now.
+
 Every link, licence and last-update date was checked on **14 December 2026** directly against the GitHub API.
 
 **Naming convention:** every Arabic document has an English copy beside it. In `docs/` the names are `NAME-AR.md` and `NAME-EN.md`; elsewhere they are `NAME.md` and `NAME.en.md`. Language-neutral files (`.csv`, `.fx`, `.json`, `.yml`, `.dax`) need only one copy.
+
+**Licence:** what is written here is under the [MIT licence](LICENSE), and every external tool keeps the licence listed beside it. Contributions are welcome; the steps are in [`CONTRIBUTING.en.md`](CONTRIBUTING.en.md).
 
 ---
 
@@ -53,19 +83,9 @@ Rule of thumb: before you promise a stakeholder a build, open the connector page
 |---|---|
 | `tooling/` | Open-source tools grouped by discipline: ALM and pipelines, apps and Dataverse, Power BI, Copilot Studio, XrmToolBox |
 | `use-cases/` | Seven real HSE scenarios: what a Power Platform build looks like, which tables it needs, which open-source pieces help |
-| `templates/` | Start today: Dataverse schema (CSV), Power Fx formulas, Power Automate expressions, a Power BI theme and DAX measures, ALM files, inspection checklists |
+| `templates/` | Starting points to try in a test environment: Dataverse schema (CSV), Power Fx formulas, Power Automate expressions, a Power BI theme and DAX measures, ALM files, inspection checklists |
 | `docs/` | A beginner guide from zero, and a detailed licensing explainer |
 | `resources/` | Free data sources and community resources, plus the paid list |
-
----
-
-## How to start (3 steps)
-
-1. **Get a free developer account.** The Power Apps Developer Plan is free and gives you a development environment, 2 GB of Dataverse and 750 automation runs a month. It is for learning and testing, **not production**. Details in the beginner guide.
-2. **Read the use case closest to your work** in `use-cases/`, and look at the table list it needs.
-3. **Start from `templates/`.** The Dataverse schema comes first, then the app, then the automation, then the dashboard.
-
-If GitHub or Power Platform are new to you, start with [`docs/BEGINNER-GUIDE-EN.md`](docs/BEGINNER-GUIDE-EN.md).
 
 ---
 
@@ -124,7 +144,7 @@ All verified on GitHub on 14 December 2026. Stars are the count at verification;
 
 ---
 
-## What we looked at and left out (honestly)
+## What is left out, and why (honestly)
 
 | Project | Why it is not here |
 |---|---|
@@ -158,4 +178,12 @@ For learning and testing, yes, on a free Developer Plan account. For production 
 No. `powerplatform-actions` and XrmToolBox make you faster and cleaner, but the platform itself still needs a licence.
 
 **Can I use the templates at work?**
-The templates written here (schema, Power Fx, DAX measures, checklists) are yours to use as you like. External tools keep their own licences, listed beside each one; GPL-3.0 and AGPL-3.0 carry conditions if you redistribute modifications.
+The templates written here (schema, Power Fx, DAX measures, checklists) are under the [MIT licence](LICENSE): use them, change them and redistribute them, keeping the copyright notice. External tools keep their own licences, listed beside each one; GPL-3.0 and AGPL-3.0 carry conditions if you redistribute modifications.
+
+---
+
+## Contributing
+
+This repository is open to anyone with a correction, a new scenario, or a better translation. None of it requires programming, and the full steps are in [`CONTRIBUTING.en.md`](CONTRIBUTING.en.md). The most useful contribution right now: try a template on a real environment and say what happened.
+
+Licence: [MIT](LICENSE).

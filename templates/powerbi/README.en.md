@@ -2,6 +2,8 @@
 
 [العربية](README.md) | [English](README.en.md)
 
+> **Note:** these files are written and reviewed, but **they have never been run against a real Power Platform environment**. Try them in a test environment before any serious use.
+
 | File | Contents |
 |---|---|
 | `hse-theme.json` | A Power BI colour theme (calm base colours, clear good/neutral/bad states) |
@@ -29,3 +31,4 @@ Every measure carries its written definition. TRIR moves a lot depending on what
 - **Not a ready model.** This is measure code, not a `.pbix` file. You build the model.
 - **Hours worked may not be in Dataverse.** It usually comes from HR or payroll. Without it these metrics cannot be calculated correctly, and there is no technical fix for that.
 - **No real data and no names.** Code only.
+
