@@ -1,0 +1,25 @@
+hse_title,hse_incident_number,hse_actiontype,hse_priority,hse_owneremail,hse_ownername,hse_duedate,hse_status,hse_completedon,hse_verifiedbyemail,hse_verifiedon
+Replace the damaged ladder,INC-2026-1000,PPE,Medium,hse.supervisor.alx@example.com,Mahmoud Abdelrahman,2026-07-24,Completed,2026-07-18 00:00:00,,
+Install a fixed guard around the lifting area,INC-2026-1001,Inspection or audit,High,hse.supervisor.brg@example.com,Karim Mostafa,2026-08-02,In progress,,,
+Update the written work procedure and approve it,INC-2026-1002,Administrative control,Critical,hse.supervisor.alx@example.com,Mahmoud Abdelrahman,2026-12-16,Open,,,
+Issue additional PPE,INC-2026-1003,PPE,Low,hse.supervisor.alx@example.com,Mahmoud Abdelrahman,2026-10-11,Open,,,
+Train the shift on manual handling,INC-2026-1004,Procedure or document,Medium,hse.supervisor.brg@example.com,Karim Mostafa,2026-10-14,Verified closed,2026-10-18 00:00:00,hse.officer@example.com,2026-10-18 00:00:00
+Install a fixed guard around the lifting area,INC-2026-1005,Inspection or audit,Critical,hse.officer@example.com,Sara Fouad,2026-08-08,Open,,,
+Issue additional PPE,INC-2026-1006,PPE,High,hse.officer@example.com,Sara Fouad,2026-11-20,Verified closed,2026-11-16 00:00:00,hse.officer@example.com,2026-11-16 00:00:00
+Train the shift on manual handling,INC-2026-1007,Procedure or document,Medium,hse.officer@example.com,Sara Fouad,2026-09-06,In progress,,,
+Issue additional PPE,INC-2026-1008,Procedure or document,Critical,hse.supervisor.alx@example.com,Mahmoud Abdelrahman,2026-11-14,Verified closed,2026-11-13 00:00:00,hse.officer@example.com,2026-11-13 00:00:00
+Issue additional PPE,INC-2026-1009,Inspection or audit,High,hse.officer@example.com,Sara Fouad,2026-09-10,Completed,2026-09-18 00:00:00,,
+Replace the damaged ladder,INC-2026-1010,PPE,High,hse.officer@example.com,Sara Fouad,2026-12-20,Open,,,
+Replace the damaged ladder,INC-2026-1011,Inspection or audit,Critical,hse.supervisor.brg@example.com,Karim Mostafa,2026-08-24,Verified closed,2026-08-22 00:00:00,hse.officer@example.com,2026-08-22 00:00:00
+Install a fixed guard around the lifting area,INC-2026-1012,PPE,Medium,hse.officer@example.com,Sara Fouad,2026-11-08,Completed,2026-11-04 00:00:00,,
+Add panels to the electrical inspection route,INC-2026-1013,PPE,High,hse.supervisor.alx@example.com,Mahmoud Abdelrahman,2026-09-01,Completed,2026-09-01 00:00:00,,
+Install a fixed guard around the lifting area,INC-2026-1014,Administrative control,Medium,hse.supervisor.alx@example.com,Mahmoud Abdelrahman,2026-07-25,Completed,2026-08-01 00:00:00,,
+Replace the damaged ladder,INC-2026-1015,Training,High,hse.supervisor.brg@example.com,Karim Mostafa,2026-07-11,Verified closed,2026-07-15 00:00:00,hse.officer@example.com,2026-07-15 00:00:00
+Install a fixed guard around the lifting area,INC-2026-1016,Administrative control,Low,hse.supervisor.alx@example.com,Mahmoud Abdelrahman,2026-09-04,Completed,2026-09-05 00:00:00,,
+Install a fixed guard around the lifting area,INC-2026-1017,Inspection or audit,Medium,hse.supervisor.alx@example.com,Mahmoud Abdelrahman,2026-08-31,Verified closed,2026-09-05 00:00:00,hse.officer@example.com,2026-09-05 00:00:00
+Train the shift on manual handling,INC-2026-1018,Engineering control,Low,hse.supervisor.alx@example.com,Mahmoud Abdelrahman,2026-11-07,Completed,2026-11-10 00:00:00,,
+Clear and re-organise the storage area,INC-2026-1019,Engineering control,High,hse.supervisor.brg@example.com,Karim Mostafa,2026-07-19,Reopened,,,
+Add panels to the electrical inspection route,INC-2026-1020,Inspection or audit,Low,hse.officer@example.com,Sara Fouad,2026-07-29,In progress,,,
+Add panels to the electrical inspection route,INC-2026-1021,Administrative control,High,hse.officer@example.com,Sara Fouad,2026-09-09,In progress,,,
+Add panels to the electrical inspection route,INC-2026-1022,Engineering control,Critical,hse.supervisor.alx@example.com,Mahmoud Abdelrahman,2026-12-01,Completed,2026-12-13 00:00:00,,
+Clear and re-organise the storage area,INC-2026-1023,Procedure or document,Medium,hse.supervisor.alx@example.com,Mahmoud Abdelrahman,2026-06-20,Verified closed,2026-06-28 00:00:00,hse.officer@example.com,2026-06-28 00:00:00

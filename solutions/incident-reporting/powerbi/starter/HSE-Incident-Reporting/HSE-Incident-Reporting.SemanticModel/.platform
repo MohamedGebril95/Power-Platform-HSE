@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.1.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "HSE-Incident-Reporting"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8f3c1d64-6f4a-4a5e-9d2b-5c7e1a9b3d21"
+  }
+}

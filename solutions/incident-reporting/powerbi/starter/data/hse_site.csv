@@ -1,0 +1,4 @@
+hse_code,hse_name,hse_city,hse_manageremail,hse_isactive
+ALX-01,Alexandria Plant (sample),Alexandria,hse.manager.alx@example.com,True
+BRG-02,Borg El Arab Warehouse (sample),Borg El Arab,hse.manager.brg@example.com,True
+ALM-03,Alamein Site (sample),Alamein,hse.manager.alm@example.com,True

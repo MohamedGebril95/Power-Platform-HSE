@@ -1,0 +1,307 @@
+{
+ "what": "Round-trip check of the shipped TMDL by Microsoft's Power BI Authoring MCP server (@microsoft/powerbi-modeling-mcp 1.0.1)",
+ "how": "connection_operations ConnectFolder on HSE-Incident-Reporting.SemanticModel/definition, then List on tables, measures and relationships",
+ "when": "2026-12-14",
+ "checks": [
+  {
+   "call": "roundtrip_connect",
+   "isError": false,
+   "response": {
+    "message": "Successfully loaded database 'HSE' from TMDL folder",
+    "operation": "ConnectFolder",
+    "data": {
+     "connectionName": "TMDL-HSE-Incident-Reporting/HSE-Incident-Reporting.SemanticModel/definition",
+     "databaseName": "HSE",
+     "folderPath": "HSE-Incident-Reporting/HSE-Incident-Reporting.SemanticModel/definition",
+     "tablesLoaded": 6,
+     "measuresLoaded": 27,
+     "relationshipsLoaded": 5,
+     "loadedAt": "2026-12-14T15:14:11.3199069Z"
+    },
+    "warnings": [
+     "Model loaded into memory from the TMDL folder. Changes made through MCP are not automatically written to disk. Run `ExportToTmdlFolder` before disconnecting to persist them."
+    ]
+   }
+  },
+  {
+   "call": "tables",
+   "isError": false,
+   "response": {
+    "message": "Found 6 tables",
+    "operation": "List",
+    "data": [
+     {
+      "columnCount": 5,
+      "partitionCount": 1,
+      "storageMode": "Import",
+      "name": "hse_site",
+      "description": "SAMPLE DATA - generated for the starter kit, not a real site"
+     },
+     {
+      "columnCount": 19,
+      "measureCount": 27,
+      "partitionCount": 1,
+      "storageMode": "Import",
+      "name": "hse_incident",
+      "description": "SAMPLE DATA - generated for the starter kit, not a real site"
+     },
+     {
+      "columnCount": 13,
+      "partitionCount": 1,
+      "storageMode": "Import",
+      "name": "hse_correctiveaction",
+      "description": "SAMPLE DATA - generated for the starter kit, not a real site"
+     },
+     {
+      "columnCount": 9,
+      "partitionCount": 1,
+      "storageMode": "Import",
+      "name": "hse_personinvolved",
+      "description": "SAMPLE DATA - generated for the starter kit, not a real site"
+     },
+     {
+      "columnCount": 6,
+      "partitionCount": 1,
+      "storageMode": "Import",
+      "name": "hse_exposurehours",
+      "description": "SAMPLE DATA - generated for the starter kit, not a real site"
+     },
+     {
+      "columnCount": 4,
+      "partitionCount": 1,
+      "storageMode": "Import",
+      "name": "Date",
+      "description": "Date table for the starter kit, 2026-2027"
+     }
+    ]
+   }
+  },
+  {
+   "call": "measures",
+   "isError": false,
+   "response": {
+    "message": "Found 27 measures across 1 tables",
+    "operation": "List",
+    "data": [
+     {
+      "tableName": "hse_incident",
+      "measures": [
+       {
+        "formatString": "0",
+        "name": "Total reports"
+       },
+       {
+        "formatString": "0",
+        "name": "Incidents"
+       },
+       {
+        "formatString": "0",
+        "name": "Near misses"
+       },
+       {
+        "formatString": "0.00",
+        "name": "Near miss ratio"
+       },
+       {
+        "formatString": "0",
+        "name": "Unsafe acts and conditions"
+       },
+       {
+        "formatString": "0",
+        "name": "Lost time cases"
+       },
+       {
+        "formatString": "0",
+        "name": "Recordable cases"
+       },
+       {
+        "formatString": "#,0",
+        "name": "Hours worked"
+       },
+       {
+        "formatString": "#,0",
+        "name": "Contractor hours"
+       },
+       {
+        "formatString": "0.00",
+        "name": "LTIFR"
+       },
+       {
+        "formatString": "0.00",
+        "name": "TRIR"
+       },
+       {
+        "formatString": "0.00",
+        "name": "Reports per 200k hours"
+       },
+       {
+        "formatString": "0",
+        "name": "Days since last lost time injury"
+       },
+       {
+        "formatString": "0",
+        "name": "Actions total"
+       },
+       {
+        "formatString": "0",
+        "name": "Open actions"
+       },
+       {
+        "formatString": "0",
+        "name": "Overdue actions"
+       },
+       {
+        "formatString": "0.0%",
+        "name": "Overdue share"
+       },
+       {
+        "formatString": "0",
+        "name": "Actions awaiting verification"
+       },
+       {
+        "formatString": "0",
+        "name": "Actions due in next 14 days"
+       },
+       {
+        "formatString": "0.0%",
+        "name": "Closed on time share"
+       },
+       {
+        "formatString": "0.0",
+        "name": "Avg days to close"
+       },
+       {
+        "formatString": "0.0",
+        "name": "Median days to close"
+       },
+       {
+        "formatString": "0",
+        "name": "Reports with an action"
+       },
+       {
+        "formatString": "0.0%",
+        "name": "Share of reports with an action"
+       },
+       {
+        "formatString": "0",
+        "name": "Repeat categories"
+       },
+       {
+        "formatString": "0",
+        "name": "Investigations without a root cause"
+       },
+       {
+        "name": "Sample data label",
+        "description": "Visible label so nobody mistakes the starter kit data for real records"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "call": "rels",
+   "isError": false,
+   "response": {
+    "message": "Found 5 relationships",
+    "operation": "LIST",
+    "data": [
+     {
+      "fromTable": "hse_incident",
+      "fromColumn": "hse_site_code",
+      "toTable": "hse_site",
+      "toColumn": "hse_code",
+      "isActive": true,
+      "crossFilteringBehavior": "OneDirection",
+      "fromCardinality": "Many",
+      "toCardinality": "One",
+      "name": "hse_incident_hse_site_code_hse_site_hse_code"
+     },
+     {
+      "fromTable": "hse_correctiveaction",
+      "fromColumn": "hse_incident_number",
+      "toTable": "hse_incident",
+      "toColumn": "hse_number",
+      "isActive": true,
+      "crossFilteringBehavior": "OneDirection",
+      "fromCardinality": "Many",
+      "toCardinality": "One",
+      "name": "hse_correctiveaction_hse_incident_number_hse_incident_hse_number"
+     },
+     {
+      "fromTable": "hse_personinvolved",
+      "fromColumn": "hse_incident_number",
+      "toTable": "hse_incident",
+      "toColumn": "hse_number",
+      "isActive": true,
+      "crossFilteringBehavior": "OneDirection",
+      "fromCardinality": "Many",
+      "toCardinality": "One",
+      "name": "hse_personinvolved_hse_incident_number_hse_incident_hse_number"
+     },
+     {
+      "fromTable": "hse_exposurehours",
+      "fromColumn": "hse_site_code",
+      "toTable": "hse_site",
+      "toColumn": "hse_code",
+      "isActive": true,
+      "crossFilteringBehavior": "OneDirection",
+      "fromCardinality": "Many",
+      "toCardinality": "One",
+      "name": "hse_exposurehours_hse_site_code_hse_site_hse_code"
+     },
+     {
+      "fromTable": "hse_incident",
+      "fromColumn": "hse_occurredon",
+      "toTable": "Date",
+      "toColumn": "Date",
+      "isActive": true,
+      "crossFilteringBehavior": "OneDirection",
+      "fromCardinality": "Many",
+      "toCardinality": "One",
+      "name": "Date_to_incident"
+     }
+    ]
+   }
+  },
+  {
+   "call": "model",
+   "isError": false,
+   "response": {
+    "modelName": "Model",
+    "message": "Retrieved model 'Model' successfully",
+    "operation": "GET",
+    "data": {
+     "modifiedTime": "0001-01-01T00:00:00",
+     "structureModifiedTime": "0001-01-01T00:00:00",
+     "name": "Model",
+     "description": "",
+     "defaultMode": "Import",
+     "defaultDataView": "Full",
+     "culture": "en-US",
+     "collation": "",
+     "dataAccessOptions": "{\"FastCombine\":false,\"LegacyRedirects\":false,\"ReturnErrorValuesAsNull\":false,\"IsEmpty\":true}",
+     "defaultPowerBIDataSourceVersion": "PowerBI_V3",
+     "forceUniqueNames": false,
+     "discourageImplicitMeasures": false,
+     "dataSourceVariablesOverrideBehavior": "Disallow",
+     "dataSourceDefaultMaxConnections": 10,
+     "sourceQueryCulture": "",
+     "mAttributes": "",
+     "discourageCompositeModels": false,
+     "automaticAggregationOptions": "{\"AggregationTableMaxRows\":0,\"AggregationTableSizeLimit\":0,\"DetailTableMinRows\":0,\"QueryCoverage\":0}",
+     "directLakeBehavior": "Automatic",
+     "defaultDirectLakeIndexingBehavior": "Auto",
+     "maxParallelismPerQuery": 0,
+     "maxParallelismPerRefresh": -1,
+     "valueFilterBehavior": "Automatic",
+     "selectionExpressionBehavior": "Automatic",
+     "metadataAccessPolicy": "Inherited",
+     "annotations": [],
+     "extendedProperties": [],
+     "bindingInfos": []
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "9969e58b081006f7e3df",
+  "position": {
+    "x": 650,
+    "y": 128,
+    "z": 2000,
+    "height": 280,
+    "width": 610,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "columnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_correctiveaction"
+                    }
+                  },
+                  "Property": "hse_ownername"
+                }
+              },
+              "queryRef": "hse_correctiveaction.hse_ownername",
+              "nativeQueryRef": "hse_ownername"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_incident"
+                    }
+                  },
+                  "Property": "Overdue actions"
+                }
+              },
+              "queryRef": "hse_incident.Overdue actions",
+              "nativeQueryRef": "Overdue actions"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_correctiveaction"
+                    }
+                  },
+                  "Property": "AgeBucket"
+                }
+              },
+              "queryRef": "hse_correctiveaction.AgeBucket",
+              "nativeQueryRef": "AgeBucket"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Aging by owner'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

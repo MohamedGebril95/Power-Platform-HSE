@@ -1,0 +1,70 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "827283e0ad8417358156",
+  "position": {
+    "x": 20,
+    "y": 128,
+    "z": 2000,
+    "height": 280,
+    "width": 610,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_correctiveaction"
+                    }
+                  },
+                  "Property": "hse_ownername"
+                }
+              },
+              "queryRef": "hse_correctiveaction.hse_ownername",
+              "nativeQueryRef": "hse_ownername"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_incident"
+                    }
+                  },
+                  "Property": "Open actions"
+                }
+              },
+              "queryRef": "hse_incident.Open actions",
+              "nativeQueryRef": "Open actions"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Open actions by owner'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

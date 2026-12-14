@@ -1,0 +1,215 @@
+/// SAMPLE DATA - generated for the starter kit, not a real site
+table hse_incident
+	lineageTag: f9a89fa9-af53-4a3e-9434-a73095918a88
+
+	measure 'Total reports' = COUNTROWS ( hse_incident )
+		formatString: 0
+		lineageTag: f68a4297-ea1f-4fb5-8866-b5a377e6801d
+
+	measure Incidents = CALCULATE ( COUNTROWS ( hse_incident ), hse_incident[hse_type] = "Incident" )
+		formatString: 0
+		lineageTag: 936cd76f-8487-430b-9d33-97543f9d1a0b
+
+	measure 'Near misses' = CALCULATE ( COUNTROWS ( hse_incident ), hse_incident[hse_type] = "Near miss" )
+		formatString: 0
+		lineageTag: 6183e286-3893-43c0-a5a2-1fbd7d2c724f
+
+	measure 'Near miss ratio' = DIVIDE ( [Near misses], [Incidents] )
+		formatString: 0.00
+		lineageTag: 9bd9e506-1e41-40c2-8216-c9b863e45cc2
+
+	measure 'Unsafe acts and conditions' = CALCULATE ( COUNTROWS ( hse_incident ), hse_incident[hse_type] IN { "Unsafe act", "Unsafe condition" } )
+		formatString: 0
+		lineageTag: 1368758c-db9d-4ec4-9cdf-b24a5e1d3338
+
+	measure 'Lost time cases' = CALCULATE ( COUNTROWS ( hse_incident ), hse_incident[hse_losttime] = TRUE () )
+		formatString: 0
+		lineageTag: 79f91df5-68b2-4673-8e5e-bc13338ede0b
+
+	measure 'Recordable cases' = CALCULATE ( COUNTROWS ( hse_incident ), hse_incident[hse_isrecordable] = TRUE () )
+		formatString: 0
+		lineageTag: a8cae52c-326e-4de5-a085-48a75259d8c8
+
+	measure 'Hours worked' = SUM ( hse_exposurehours[hse_hoursworked] )
+		formatString: #,0
+		lineageTag: 278a83e5-a975-4170-a9ee-40e3198838e1
+
+	measure 'Contractor hours' = SUM ( hse_exposurehours[hse_contractorhours] )
+		formatString: #,0
+		lineageTag: b4a8915a-ced5-406b-9a1d-44a08142b7ee
+
+	measure LTIFR = DIVIDE ( [Lost time cases] * 1000000, [Hours worked] )
+		formatString: 0.00
+		lineageTag: ab68b162-5298-450d-8d17-b9f6efc1160e
+
+	measure TRIR = DIVIDE ( [Recordable cases] * 200000, [Hours worked] )
+		formatString: 0.00
+		lineageTag: 8526e954-52f2-498e-8d55-a7a22ed034e4
+
+	measure 'Reports per 200k hours' = DIVIDE ( [Total reports] * 200000, [Hours worked] )
+		formatString: 0.00
+		lineageTag: 415b6f08-9e91-439c-8012-4d1e8a345ba9
+
+	measure 'Days since last lost time injury' =
+			VAR LastLTI = CALCULATE ( MAX ( hse_incident[hse_occurredon] ), hse_incident[hse_losttime] = TRUE () )
+			RETURN IF ( ISBLANK ( LastLTI ), BLANK (), DATEDIFF ( LastLTI, TODAY (), DAY ) )
+		formatString: 0
+		lineageTag: 707bdce1-018e-4f98-9ce1-f50aae255101
+
+	measure 'Actions total' = COUNTROWS ( hse_correctiveaction )
+		formatString: 0
+		lineageTag: 17d035a9-94e7-44cb-82c2-121575839b9d
+
+	measure 'Open actions' = CALCULATE ( COUNTROWS ( hse_correctiveaction ), NOT hse_correctiveaction[hse_status] IN { "Verified closed", "Cancelled" } )
+		formatString: 0
+		lineageTag: 35d31063-d168-4c1e-9377-342c9ff5109d
+
+	measure 'Overdue actions' = CALCULATE ( COUNTROWS ( hse_correctiveaction ), hse_correctiveaction[hse_duedate] < TODAY (), NOT hse_correctiveaction[hse_status] IN { "Verified closed", "Cancelled" } )
+		formatString: 0
+		lineageTag: 139d4790-bbfc-43be-8f02-c75c05756ffc
+
+	measure 'Overdue share' = DIVIDE ( [Overdue actions], [Open actions] )
+		formatString: 0.0%
+		lineageTag: e458b412-efa5-462c-8e37-1fa1a6bfd6a2
+
+	measure 'Actions awaiting verification' = CALCULATE ( COUNTROWS ( hse_correctiveaction ), hse_correctiveaction[hse_status] = "Completed" )
+		formatString: 0
+		lineageTag: 30e1211d-1609-4619-a54d-ffb73179c742
+
+	measure 'Actions due in next 14 days' = CALCULATE ( COUNTROWS ( hse_correctiveaction ), hse_correctiveaction[hse_duedate] >= TODAY (), hse_correctiveaction[hse_duedate] <= TODAY () + 14, NOT hse_correctiveaction[hse_status] IN { "Verified closed", "Cancelled" } )
+		formatString: 0
+		lineageTag: 237c84d3-ee32-4c5f-8118-fd8dc2f72aa8
+
+	measure 'Closed on time share' =
+			VAR ClosedActions = FILTER ( hse_correctiveaction, hse_correctiveaction[hse_status] IN { "Completed", "Verified closed" } )
+			VAR OnTime = FILTER ( ClosedActions, NOT ISBLANK ( hse_correctiveaction[hse_completedon] ) && hse_correctiveaction[hse_completedon] <= hse_correctiveaction[hse_duedate] )
+			RETURN DIVIDE ( COUNTROWS ( OnTime ), COUNTROWS ( ClosedActions ) )
+		formatString: 0.0%
+		lineageTag: 8f2ff0af-b046-4560-b682-5b909658718e
+
+	measure 'Avg days to close' = AVERAGEX ( FILTER ( hse_correctiveaction, NOT ISBLANK ( hse_correctiveaction[hse_completedon] ) ), DATEDIFF ( hse_correctiveaction[hse_createdon], hse_correctiveaction[hse_completedon], DAY ) )
+		formatString: 0.0
+		lineageTag: 557edfbf-997a-4ca5-9c74-946126d362bc
+
+	measure 'Median days to close' = MEDIANX ( FILTER ( hse_correctiveaction, NOT ISBLANK ( hse_correctiveaction[hse_completedon] ) ), DATEDIFF ( hse_correctiveaction[hse_createdon], hse_correctiveaction[hse_completedon], DAY ) )
+		formatString: 0.0
+		lineageTag: fe7f4032-6eb5-439e-be0f-3c9017eecdbe
+
+	measure 'Reports with an action' = CALCULATE ( DISTINCTCOUNT ( hse_correctiveaction[hse_incident_number] ), NOT ISBLANK ( hse_correctiveaction[hse_incident_number] ) )
+		formatString: 0
+		lineageTag: 98a5a891-9d5e-4152-97f3-f4d3d7e6dcfa
+
+	measure 'Share of reports with an action' = DIVIDE ( [Reports with an action], [Total reports] )
+		formatString: 0.0%
+		lineageTag: e3d20a0b-2b89-4b94-9bcc-c589084fa132
+
+	measure 'Repeat categories' = COUNTROWS ( FILTER ( VALUES ( hse_incident[hse_category] ), CALCULATE ( COUNTROWS ( hse_incident ) ) > 1 ) )
+		formatString: 0
+		lineageTag: 809d1a04-ce2f-4da1-a2aa-e370ad894d27
+
+	measure 'Investigations without a root cause' = CALCULATE ( COUNTROWS ( hse_incident ), hse_incident[hse_status] = "Closed", hse_incident[hse_rootcause] = "Not determined" )
+		formatString: 0
+		lineageTag: 415a1161-b53f-4aa6-89ca-a79c319350de
+
+	/// Visible label so nobody mistakes the starter kit data for real records
+	measure 'Sample data label' = "SAMPLE DATA - synthetic rows, not a real site"
+		lineageTag: a2c63a81-fd13-4139-bd2c-e6503c4b1483
+
+	column hse_number
+		dataType: string
+		lineageTag: 8c01de05-336e-4062-9eda-c33839b9fedc
+		sourceColumn: hse_number
+
+	column hse_title
+		dataType: string
+		lineageTag: 6fc9e5f3-282f-4928-9d35-758a488145db
+		sourceColumn: hse_title
+
+	column hse_type
+		dataType: string
+		lineageTag: 7b1caf34-7bc9-4665-a35d-fabad07f37de
+		sourceColumn: hse_type
+
+	column hse_severity
+		dataType: string
+		lineageTag: 3988bd45-7ef5-4724-953b-3239999d97ef
+		sourceColumn: hse_severity
+
+	column hse_category
+		dataType: string
+		lineageTag: c04f6a74-7a13-4bd3-a637-e81067796781
+		sourceColumn: hse_category
+
+	column hse_occurredon
+		dataType: dateTime
+		lineageTag: 07235c76-079d-4acb-9c21-4b67a679b2a7
+		sourceColumn: hse_occurredon
+
+	column hse_site_code
+		dataType: string
+		lineageTag: 27452328-0abf-4d16-a7f1-4c6750b439d6
+		sourceColumn: hse_site_code
+
+	column hse_area
+		dataType: string
+		lineageTag: e64d9ad5-b26c-4a3f-9c5f-fd269eaee219
+		sourceColumn: hse_area
+
+	column hse_personsaffected
+		dataType: int64
+		lineageTag: c2b85046-6082-4097-a376-ad1d2329977d
+		sourceColumn: hse_personsaffected
+
+	column hse_losttime
+		dataType: boolean
+		lineageTag: e13c9332-bf50-47fd-87da-1a6bd25c66fc
+		sourceColumn: hse_losttime
+
+	column hse_dayslost
+		dataType: int64
+		lineageTag: 16278260-8434-4b34-8f9b-f82c40a4e206
+		sourceColumn: hse_dayslost
+
+	column hse_isrecordable
+		dataType: boolean
+		lineageTag: d663955f-613c-42f2-a60f-b81209cd7e8f
+		sourceColumn: hse_isrecordable
+
+	column hse_reporteremail
+		dataType: string
+		lineageTag: 3bd60919-f49e-41e4-b87a-3db588170154
+		sourceColumn: hse_reporteremail
+
+	column hse_reportername
+		dataType: string
+		lineageTag: b18982fe-eb35-4788-8d9c-8cc1c59a0742
+		sourceColumn: hse_reportername
+
+	column hse_reportedon
+		dataType: dateTime
+		lineageTag: 845f91bd-65a4-44a3-8e75-06faf835608d
+		sourceColumn: hse_reportedon
+
+	column hse_status
+		dataType: string
+		lineageTag: 8c1fe3c6-0ba0-43be-9867-6dea6eb512cb
+		sourceColumn: hse_status
+
+	column hse_rootcause
+		dataType: string
+		lineageTag: 79381a1d-f382-43c2-a2bb-66d04fc9b9ad
+		sourceColumn: hse_rootcause
+
+	column hse_closedon
+		dataType: dateTime
+		lineageTag: 76928faa-9fea-4a49-bf96-c917b1104daf
+		sourceColumn: hse_closedon
+
+	column ReportMonth = DATE ( YEAR ( hse_incident[hse_occurredon] ), MONTH ( hse_incident[hse_occurredon] ), 1 )
+		dataType: dateTime
+		lineageTag: b3bc84e2-ef70-473d-a53e-a8d706d5be09
+
+	partition hse_incident = m
+		mode: import
+		source = #table({"hse_number","hse_title","hse_type","hse_severity","hse_category","hse_occurredon","hse_site_code","hse_area","hse_personsaffected","hse_losttime","hse_dayslost","hse_isrecordable","hse_reporteremail","hse_reportername","hse_reportedon","hse_status","hse_rootcause","hse_closedon"},{{"INC-2026-1000","Box fell next to a worker and did not touch him","Near miss","Near miss","Other",#datetime(2026,6,24,8,0,0),"BRG-02","Packing line 2",0,false,0,false,"hse.reporter@example.com","Hoda Selim",#datetime(2026,6,24,10,0,0),"Closed","Human behaviour",#datetime(2026,7,3,0,0,0)},{"INC-2026-1001","Hand laceration while changing a cutting blade","Incident","Permanent or fatal","Fall from height",#datetime(2026,6,30,8,0,0),"ALM-03","Packing line 1",1,true,2,true,"hse.reporter@example.com","Hoda Selim",#datetime(2026,6,30,9,0,0),"Investigating","Procedure or method",null},{"INC-2026-1002","Box fell next to a worker and did not touch him","Near miss","Near miss","Other",#datetime(2026,11,17,15,15,0),"ALM-03","Loading bay",0,false,0,false,"hse.reporter@example.com","Hoda Selim",#datetime(2026,11,17,16,15,0),"Closed","Procedure or method",#datetime(2026,12,11,0,0,0)},{"INC-2026-1003","Hand laceration while changing a cutting blade","Incident","Medical treatment","Confined space",#datetime(2026,9,5,8,15,0),"ALM-03","Loading bay",1,false,0,true,"hse.supervisor.alx@example.com","Mahmoud Abdelrahman",#datetime(2026,9,5,11,15,0),"Investigating","Human behaviour",null},{"INC-2026-1004","Machine guard left open while running","Near miss","Near miss","Vehicle or mobile plant",#datetime(2026,9,1,14,30,0),"ALM-03","Packing line 2",0,false,0,false,"hse.reporter@example.com","Hoda Selim",#datetime(2026,9,1,15,30,0),"Awaiting verification","Human behaviour",null},{"INC-2026-1005","Wet floor with no warning sign","Near miss","Near miss","Pressure release",#datetime(2026,7,17,10,30,0),"ALM-03","Main store",0,false,0,false,"hse.supervisor.alx@example.com","Mahmoud Abdelrahman",#datetime(2026,7,17,13,30,0),"Closed","Management system",#datetime(2026,8,6,0,0,0)},{"INC-2026-1006","Fall from a portable ladder at two metres","Incident","First aid","Caught in or between",#datetime(2026,11,10,10,45,0),"BRG-02","Laboratory",2,false,0,false,"hse.supervisor.alx@example.com","Mahmoud Abdelrahman",#datetime(2026,11,10,13,45,0),"Closed","Environment or conditions",#datetime(2026,11,27,0,0,0)},{"INC-2026-1007","Crane sling with a broken wire strand","Near miss","Near miss","Electrical",#datetime(2026,8,1,8,15,0),"BRG-02","Laboratory",0,false,0,false,"hse.supervisor.alx@example.com","Mahmoud Abdelrahman",#datetime(2026,8,1,10,15,0),"Awaiting verification","Procedure or method",null},{"INC-2026-1008","Back strain lifting a 25 kg bag by hand","Incident","Permanent or fatal","Lifting operations",#datetime(2026,10,31,15,30,0),"ALM-03","Roof",2,true,1,true,"hse.supervisor.alx@example.com","Mahmoud Abdelrahman",#datetime(2026,10,31,17,30,0),"New","Not determined",null},{"INC-2026-1009","Box fell next to a worker and did not touch him","Near miss","Near miss","Vehicle or mobile plant",#datetime(2026,8,27,8,15,0),"BRG-02","Workshop",0,false,0,false,"hse.officer@example.com","Sara Fouad",#datetime(2026,8,27,9,15,0),"Closed","Environment or conditions",#datetime(2026,10,6,0,0,0)},{"INC-2026-1010","Worker noticed a damaged ladder before climbing","Near miss","Near miss","Hot work or fire",#datetime(2026,11,20,9,15,0),"ALX-01","Electrical room",0,false,0,false,"hse.supervisor.brg@example.com","Karim Mostafa",#datetime(2026,11,20,10,15,0),"Actions open","Human behaviour",null},{"INC-2026-1011","Short circuit in a distribution panel","Incident","Permanent or fatal","Caught in or between",#datetime(2026,8,10,14,0,0),"ALM-03","Packing line 2",1,true,5,true,"hse.supervisor.alx@example.com","Mahmoud Abdelrahman",#datetime(2026,8,10,17,0,0),"Closed","Procedure or method",#datetime(2026,8,17,0,0,0)},{"INC-2026-1012","Worker spotted a bare cable before touching it","Near miss","Near miss","Lifting operations",#datetime(2026,10,21,11,30,0),"ALX-01","Laboratory",0,false,0,false,"hse.supervisor.alx@example.com","Mahmoud Abdelrahman",#datetime(2026,10,21,12,30,0),"Awaiting verification","Management system",null},{"INC-2026-1013","Slip on a wet floor near the packing line","Incident","Lost time","Ergonomic",#datetime(2026,8,20,8,45,0),"ALM-03","Main store",1,true,2,true,"hse.officer@example.com","Sara Fouad",#datetime(2026,8,20,11,45,0),"Actions open","Not determined",null},{"INC-2026-1014","Worker spotted a bare cable before touching it","Near miss","Near miss","Caught in or between",#datetime(2026,7,5,10,0,0),"BRG-02","Workshop",0,false,0,false,"hse.reporter@example.com","Hoda Selim",#datetime(2026,7,5,12,0,0),"New","Not determined",null},{"INC-2026-1015","Crane sling with a broken wire strand","Near miss","Near miss","Manual handling",#datetime(2026,6,18,12,30,0),"BRG-02","Packing line 2",0,false,0,false,"hse.supervisor.brg@example.com","Karim Mostafa",#datetime(2026,6,18,12,30,0),"Closed","Management system",#datetime(2026,7,5,0,0,0)},{"INC-2026-1016","Falling box landed beside a worker","Incident","First aid","Struck by or against",#datetime(2026,7,23,13,30,0),"ALM-03","Packing line 2",1,false,0,false,"hse.officer@example.com","Sara Fouad",#datetime(2026,7,23,16,30,0),"Closed","Management system",#datetime(2026,8,11,0,0,0)},{"INC-2026-1017","Wet floor with no warning sign","Near miss","Near miss","Caught in or between",#datetime(2026,7,23,8,45,0),"ALM-03","Loading bay",0,false,0,false,"hse.supervisor.alx@example.com","Mahmoud Abdelrahman",#datetime(2026,7,23,11,45,0),"New","Not determined",null},{"INC-2026-1018","Welding sparks near flammable packaging","Incident","Permanent or fatal","Electrical",#datetime(2026,9,25,9,0,0),"BRG-02","Packing line 2",1,true,3,true,"hse.supervisor.brg@example.com","Karim Mostafa",#datetime(2026,9,25,11,0,0),"Closed","Environment or conditions",#datetime(2026,10,5,0,0,0)},{"INC-2026-1019","Wet floor with no warning sign","Near miss","Near miss","Manual handling",#datetime(2026,6,26,11,30,0),"ALM-03","Main store",0,false,0,false,"hse.reporter@example.com","Hoda Selim",#datetime(2026,6,26,13,30,0),"Awaiting verification","Procedure or method",null},{"INC-2026-1020","Crane sling with a broken wire strand","Near miss","Near miss","Lifting operations",#datetime(2026,6,16,7,0,0),"ALX-01","Loading bay",0,false,0,false,"hse.supervisor.alx@example.com","Mahmoud Abdelrahman",#datetime(2026,6,16,10,0,0),"Awaiting verification","Equipment or material",null},{"INC-2026-1021","Falling box landed beside a worker","Incident","Medical treatment","Lifting operations",#datetime(2026,7,28,15,15,0),"BRG-02","Packing line 1",1,false,0,true,"hse.supervisor.brg@example.com","Karim Mostafa",#datetime(2026,7,28,15,15,0),"Closed","Not determined",#datetime(2026,8,7,0,0,0)},{"INC-2026-1022","Crane sling with a broken wire strand","Near miss","Near miss","Confined space",#datetime(2026,11,2,10,0,0),"ALX-01","Loading bay",0,false,0,false,"hse.supervisor.alx@example.com","Mahmoud Abdelrahman",#datetime(2026,11,2,11,0,0),"Closed","Human behaviour",#datetime(2026,11,30,0,0,0)},{"INC-2026-1023","Short circuit in a distribution panel","Incident","First aid","Fall from height",#datetime(2026,6,2,7,0,0),"ALX-01","Main store",1,false,0,false,"hse.officer@example.com","Sara Fouad",#datetime(2026,6,2,7,0,0),"Closed","Procedure or method",#datetime(2026,7,8,0,0,0)},{"INC-2026-1024","Worker noticed a damaged ladder before climbing","Near miss","Near miss","Fall from height",#datetime(2026,9,28,11,15,0),"BRG-02","Laboratory",0,false,0,false,"hse.officer@example.com","Sara Fouad",#datetime(2026,9,28,11,15,0),"Closed","Human behaviour",#datetime(2026,11,4,0,0,0)},{"INC-2026-1025","Worker spotted a bare cable before touching it","Near miss","First aid","Struck by or against",#datetime(2026,10,15,13,0,0),"ALX-01","Workshop",0,false,0,false,"hse.supervisor.alx@example.com","Mahmoud Abdelrahman",#datetime(2026,10,15,13,0,0),"Actions open","Equipment or material",null},{"INC-2026-1026","Falling box landed beside a worker","Incident","Permanent or fatal","Hot work or fire",#datetime(2026,8,1,12,45,0),"ALX-01","Roof",1,true,3,true,"hse.supervisor.brg@example.com","Karim Mostafa",#datetime(2026,8,1,15,45,0),"Closed","Environment or conditions",#datetime(2026,8,12,0,0,0)},{"INC-2026-1027","Gas smell in the store before the shift started","Near miss","Near miss","Struck by or against",#datetime(2026,8,12,8,30,0),"ALX-01","Main store",0,false,0,false,"hse.supervisor.alx@example.com","Mahmoud Abdelrahman",#datetime(2026,8,12,10,30,0),"Closed","Procedure or method",#datetime(2026,9,18,0,0,0)},{"INC-2026-1028","Short circuit in a distribution panel","Incident","Medical treatment","Pressure release",#datetime(2026,11,16,13,0,0),"ALX-01","Laboratory",1,false,0,true,"hse.reporter@example.com","Hoda Selim",#datetime(2026,11,16,15,0,0),"Awaiting verification","Human behaviour",null},{"INC-2026-1029","Box fell next to a worker and did not touch him","Near miss","Near miss","Manual handling",#datetime(2026,11,7,7,30,0),"ALM-03","Laboratory",0,false,0,false,"hse.officer@example.com","Sara Fouad",#datetime(2026,11,7,9,30,0),"Investigating","Human behaviour",null}})
+

@@ -18,7 +18,7 @@
 | [`data/`](data/) | مخطط 6 جداول (`SCHEMA.md`) + ملفات CSV + بيانات عينة |
 | [`app/`](app/) | الشاشات (`APP.md`) + معادلات Power Fx في [`app/powerfx/`](app/powerfx/) |
 | [`flows/`](flows/) | المسارات الأربعة بتفاصيل كل خطوة وتعبيرها |
-| [`powerbi/`](powerbi/) | النموذج والصفحات (`MODEL.md`) + المقاييس (`measures.dax`) |
+| [`powerbi/`](powerbi/) | النموذج والصفحات (`MODEL.md`) + المقاييس (`measures.dax`) + حزمة بداية PBIP جاهزة في [`powerbi/starter/`](powerbi/starter/README.md) |
 | [`guides/`](guides/) | **دليل البناء خطوة بخطوة** بالعربي والإنجليزي + البيئة والتكاليف |
 | [`reference/`](reference/) | جدول التحقق: كل ادعاء تقني ورابطه الرسمي |
 

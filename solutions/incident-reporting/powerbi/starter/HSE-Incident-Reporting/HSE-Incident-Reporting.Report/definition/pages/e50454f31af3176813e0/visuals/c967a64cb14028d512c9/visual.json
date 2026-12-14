@@ -1,0 +1,122 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "c967a64cb14028d512c9",
+  "position": {
+    "x": 20,
+    "y": 424,
+    "z": 2000,
+    "height": 276,
+    "width": 1240,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_correctiveaction"
+                    }
+                  },
+                  "Property": "hse_title"
+                }
+              },
+              "queryRef": "hse_correctiveaction.hse_title",
+              "nativeQueryRef": "hse_title"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_correctiveaction"
+                    }
+                  },
+                  "Property": "hse_ownername"
+                }
+              },
+              "queryRef": "hse_correctiveaction.hse_ownername",
+              "nativeQueryRef": "hse_ownername"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_correctiveaction"
+                    }
+                  },
+                  "Property": "hse_status"
+                }
+              },
+              "queryRef": "hse_correctiveaction.hse_status",
+              "nativeQueryRef": "hse_status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_correctiveaction"
+                    }
+                  },
+                  "Property": "hse_priority"
+                }
+              },
+              "queryRef": "hse_correctiveaction.hse_priority",
+              "nativeQueryRef": "hse_priority"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_correctiveaction"
+                    }
+                  },
+                  "Property": "hse_duedate"
+                }
+              },
+              "queryRef": "hse_correctiveaction.hse_duedate",
+              "nativeQueryRef": "hse_duedate"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_correctiveaction"
+                    }
+                  },
+                  "Property": "AgeBucket"
+                }
+              },
+              "queryRef": "hse_correctiveaction.AgeBucket",
+              "nativeQueryRef": "AgeBucket"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Actions'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

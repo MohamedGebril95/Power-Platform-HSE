@@ -1,0 +1,33 @@
+/// SAMPLE DATA - generated for the starter kit, not a real site
+table hse_site
+	lineageTag: 069da7d3-c96a-4cdb-b2cb-13cbca8ddad5
+
+	column hse_code
+		dataType: string
+		lineageTag: fd1c99de-b7d2-4aa6-9f88-6e487b78ab6f
+		sourceColumn: hse_code
+
+	column hse_name
+		dataType: string
+		lineageTag: 6eb6cec9-2f14-4310-8083-0ca659992196
+		sourceColumn: hse_name
+
+	column hse_city
+		dataType: string
+		lineageTag: b1a20e58-f32f-4c25-83cd-1bcd5b91088d
+		sourceColumn: hse_city
+
+	column hse_manageremail
+		dataType: string
+		lineageTag: 525a9c80-8018-4762-8002-3a14cd7dae1d
+		sourceColumn: hse_manageremail
+
+	column hse_isactive
+		dataType: boolean
+		lineageTag: 17b029c2-e3d2-4946-a6ac-06cc968f0494
+		sourceColumn: hse_isactive
+
+	partition hse_site = m
+		mode: import
+		source = #table({"hse_code","hse_name","hse_city","hse_manageremail","hse_isactive"},{{"ALX-01","Alexandria Plant (sample)","Alexandria","hse.manager.alx@example.com",true},{"BRG-02","Borg El Arab Warehouse (sample)","Borg El Arab","hse.manager.brg@example.com",true},{"ALM-03","Alamein Site (sample)","Alamein","hse.manager.alm@example.com",true}})
+

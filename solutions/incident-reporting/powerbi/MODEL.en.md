@@ -11,6 +11,12 @@ The report is not "every number we could compute". It is four pages, each answer
 
 > **Status of the report:** model and measures are written and reviewed, but **never built or published to real Power BI**. The DAX comes from the official DAX reference and has not been executed against a model with data, so expect corrections on first use. Links are in [`../reference/VERIFICATION.md`](../reference/VERIFICATION.md).
 
+## A ready starter kit (PBIP project)
+
+If you want to open a working report before you build one, there is a starter kit in [`starter/`](starter/README.en.md): a complete Power BI project (report plus model) with four pages, 19 visuals and 27 measures, and a sample dataset embedded in the model so no external file is needed.
+
+The report definition passes Microsoft's PBIR validator with zero errors and the model loads in Microsoft's modelling engine, **but neither has been opened in Power BI Desktop or rendered**, and no measure has ever been evaluated. The kit says that in its first paragraph, and says what you will see on first open (empty tables until one Refresh).
+
 ## Requirements
 
 - **Power BI Desktop**: free to download and install, Windows only.

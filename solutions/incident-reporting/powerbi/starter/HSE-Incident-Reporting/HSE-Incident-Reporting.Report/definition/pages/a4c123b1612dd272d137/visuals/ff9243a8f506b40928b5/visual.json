@@ -1,0 +1,88 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "ff9243a8f506b40928b5",
+  "position": {
+    "x": 20,
+    "y": 440,
+    "z": 3000,
+    "height": 260,
+    "width": 1240,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "columnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date"
+                    }
+                  },
+                  "Property": "Month"
+                }
+              },
+              "queryRef": "Date.Month",
+              "nativeQueryRef": "Month"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_incident"
+                    }
+                  },
+                  "Property": "Total reports"
+                }
+              },
+              "queryRef": "hse_incident.Total reports",
+              "nativeQueryRef": "Total reports"
+            }
+          ]
+        },
+        "Series": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_incident"
+                    }
+                  },
+                  "Property": "hse_type"
+                }
+              },
+              "queryRef": "hse_incident.hse_type",
+              "nativeQueryRef": "hse_type"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Incidents and near misses per month'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

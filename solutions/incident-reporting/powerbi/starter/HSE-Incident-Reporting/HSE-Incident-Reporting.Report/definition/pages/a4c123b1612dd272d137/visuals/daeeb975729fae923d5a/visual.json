@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "daeeb975729fae923d5a",
+  "position": {
+    "x": 20,
+    "y": 74,
+    "z": 2000,
+    "height": 90,
+    "width": 290,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_incident"
+                    }
+                  },
+                  "Property": "Total reports"
+                }
+              },
+              "queryRef": "hse_incident.Total reports",
+              "nativeQueryRef": "Total reports"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Reports'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

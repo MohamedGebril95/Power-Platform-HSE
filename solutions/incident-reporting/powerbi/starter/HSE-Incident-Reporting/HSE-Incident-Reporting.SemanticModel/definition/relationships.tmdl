@@ -1,0 +1,20 @@
+relationship hse_incident_hse_site_code_hse_site_hse_code
+	fromColumn: hse_incident.hse_site_code
+	toColumn: hse_site.hse_code
+
+relationship hse_correctiveaction_hse_incident_number_hse_incident_hse_number
+	fromColumn: hse_correctiveaction.hse_incident_number
+	toColumn: hse_incident.hse_number
+
+relationship hse_personinvolved_hse_incident_number_hse_incident_hse_number
+	fromColumn: hse_personinvolved.hse_incident_number
+	toColumn: hse_incident.hse_number
+
+relationship hse_exposurehours_hse_site_code_hse_site_hse_code
+	fromColumn: hse_exposurehours.hse_site_code
+	toColumn: hse_site.hse_code
+
+relationship Date_to_incident
+	fromColumn: hse_incident.hse_occurredon
+	toColumn: Date.Date
+

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "a13043b026c48bbf33fe",
+  "position": {
+    "x": 650,
+    "y": 178,
+    "z": 3000,
+    "height": 250,
+    "width": 610,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_incident"
+                    }
+                  },
+                  "Property": "hse_category"
+                }
+              },
+              "queryRef": "hse_incident.hse_category",
+              "nativeQueryRef": "hse_category"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_incident"
+                    }
+                  },
+                  "Property": "Total reports"
+                }
+              },
+              "queryRef": "hse_incident.Total reports",
+              "nativeQueryRef": "Total reports"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Reports by hazard category'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

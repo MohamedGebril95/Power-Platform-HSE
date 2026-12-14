@@ -1,0 +1,164 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "ac2f86702824c1c09972",
+  "position": {
+    "x": 20,
+    "y": 20,
+    "z": 1000,
+    "height": 680,
+    "width": 1240,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_incident"
+                    }
+                  },
+                  "Property": "hse_number"
+                }
+              },
+              "queryRef": "hse_incident.hse_number",
+              "nativeQueryRef": "hse_number"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_incident"
+                    }
+                  },
+                  "Property": "hse_title"
+                }
+              },
+              "queryRef": "hse_incident.hse_title",
+              "nativeQueryRef": "hse_title"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_incident"
+                    }
+                  },
+                  "Property": "hse_type"
+                }
+              },
+              "queryRef": "hse_incident.hse_type",
+              "nativeQueryRef": "hse_type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_incident"
+                    }
+                  },
+                  "Property": "hse_severity"
+                }
+              },
+              "queryRef": "hse_incident.hse_severity",
+              "nativeQueryRef": "hse_severity"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_incident"
+                    }
+                  },
+                  "Property": "hse_category"
+                }
+              },
+              "queryRef": "hse_incident.hse_category",
+              "nativeQueryRef": "hse_category"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_incident"
+                    }
+                  },
+                  "Property": "hse_rootcause"
+                }
+              },
+              "queryRef": "hse_incident.hse_rootcause",
+              "nativeQueryRef": "hse_rootcause"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_incident"
+                    }
+                  },
+                  "Property": "hse_status"
+                }
+              },
+              "queryRef": "hse_incident.hse_status",
+              "nativeQueryRef": "hse_status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_incident"
+                    }
+                  },
+                  "Property": "hse_reportedon"
+                }
+              },
+              "queryRef": "hse_incident.hse_reportedon",
+              "nativeQueryRef": "hse_reportedon"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_incident"
+                    }
+                  },
+                  "Property": "hse_closedon"
+                }
+              },
+              "queryRef": "hse_incident.hse_closedon",
+              "nativeQueryRef": "hse_closedon"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Incident detail'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

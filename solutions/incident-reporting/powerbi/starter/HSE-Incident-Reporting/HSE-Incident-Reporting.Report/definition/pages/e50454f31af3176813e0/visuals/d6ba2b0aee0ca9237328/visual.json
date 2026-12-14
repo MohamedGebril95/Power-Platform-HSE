@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "d6ba2b0aee0ca9237328",
+  "position": {
+    "x": 640,
+    "y": 20,
+    "z": 1000,
+    "height": 90,
+    "width": 290,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_incident"
+                    }
+                  },
+                  "Property": "Closed on time share"
+                }
+              },
+              "queryRef": "hse_incident.Closed on time share",
+              "nativeQueryRef": "Closed on time share"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Closed on time'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

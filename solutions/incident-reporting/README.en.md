@@ -18,7 +18,7 @@ On most industrial sites a report starts on paper or in a WhatsApp message, ends
 | [`data/`](data/) | The 6-table schema (`SCHEMA.en.md`), CSVs, sample data |
 | [`app/`](app/) | Screens (`APP.en.md`) and the Power Fx in [`app/powerfx/`](app/powerfx/) |
 | [`flows/`](flows/) | The four flows, every step and expression |
-| [`powerbi/`](powerbi/) | Model and pages (`MODEL.en.md`) plus the measures (`measures.dax`) |
+| [`powerbi/`](powerbi/) | Model and pages (`MODEL.en.md`), the measures (`measures.dax`), and a ready PBIP starter kit in [`powerbi/starter/`](powerbi/starter/README.en.md) |
 | [`guides/`](guides/) | **The step-by-step build guide** in English and Arabic, plus environment and costs |
 | [`reference/`](reference/) | The verification table: every technical claim and its official link |
 

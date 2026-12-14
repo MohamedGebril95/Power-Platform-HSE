@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "b0eb53f16947ccf25ec8",
+  "position": {
+    "x": 640,
+    "y": 74,
+    "z": 2000,
+    "height": 90,
+    "width": 290,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_incident"
+                    }
+                  },
+                  "Property": "TRIR"
+                }
+              },
+              "queryRef": "hse_incident.TRIR",
+              "nativeQueryRef": "TRIR"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'TRIR (per 200k hours)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

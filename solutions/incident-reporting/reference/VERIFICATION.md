@@ -81,6 +81,21 @@ Status legend: **Documented** = Microsoft's page says it. **Assumption** = plaus
 | 47 | The DAX compiles and returns the stated values | measures.dax | written from https://learn.microsoft.com/en-us/dax/ | Assumption (never executed) |
 | 48 | The 750-run and 2 GB arithmetic in FLOWS is our own estimate | FLOWS 3 | derived from claim 5 | Assumption (arithmetic, not documentation) |
 
+## Power BI starter kit (PBIP, PBIR, TMDL)
+
+| # | Claim | Used in | Source | Status |
+|---|---|---|---|---|
+| 49 | A Power BI project (PBIP) holds a report folder and a semantic model folder, bound by a relative `byPath` in `definition.pbir` | powerbi/starter | https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview | Documented |
+| 50 | The report half uses the enhanced report format (PBIR), one JSON file per page and per visual, with published JSON schemas | powerbi/starter | https://learn.microsoft.com/en-us/power-bi/developer/embedded/projects-enhanced-report-format | Documented |
+| 51 | The semantic model half is TMDL: one file for the database, one for the model, one per table, one for relationships | powerbi/starter | https://learn.microsoft.com/en-us/analysis-services/tmdl/tmdl-overview | Documented |
+| 52 | Microsoft publishes an authoring CLI with `scaffold` and `validate` for PBIR, and its `validate` checks JSON Schema, IDs, formatting, theme and layout | powerbi/starter | https://www.npmjs.com/package/@microsoft/powerbi-report-authoring-cli | Documented |
+| 53 | The starter kit report passes that validator with 0 errors and 0 warnings | powerbi/starter/validate-report.json | the tool's own output, run 14 Dec 2026 | Verified by execution |
+| 54 | Microsoft's Power BI Authoring MCP server can open a TMDL folder offline and report its tables, measures and relationships | powerbi/starter/validate-model-roundtrip.json | https://www.npmjs.com/package/@microsoft/powerbi-modeling-mcp | Documented + verified by execution |
+| 55 | The starter kit model loads with 6 tables, 27 measures and 5 relationships | powerbi/starter/validate-model-roundtrip.json | the tool's own output, run 14 Dec 2026 | Verified by execution |
+| 56 | DAX queries cannot be validated or executed on an offline model connection, so the starter kit's measures were never evaluated | powerbi/starter | the server's own error text for `dax_query_operations Validate` | Verified by execution (of the refusal) |
+| 57 | The starter kit has never been rendered: no Power BI Desktop, no service, no screenshot review | powerbi/starter | Microsoft's authoring guidance requires a screenshot pass after schema validation | Not done - blocked, stated in the kit |
+| 58 | A PBIP opened without a cached model shows empty tables until one Refresh | powerbi/starter | follows from PBIP storing a definition rather than a cached copy | Assumption, stated in the kit's first-time steps |
+
 ## What a reader should do with this table
 
 1. If a claim is **Documented**, trust it over anything you remember from an older tutorial, including older versions of this repository.

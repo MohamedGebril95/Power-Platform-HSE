@@ -1,0 +1,74 @@
+/// SAMPLE DATA - generated for the starter kit, not a real site
+table hse_correctiveaction
+	lineageTag: 731cd183-d4f2-42b9-8ec8-a4fcb4cd644e
+
+	column hse_title
+		dataType: string
+		lineageTag: 7539b6fa-f054-4b6f-bc84-5cdeb957dbd1
+		sourceColumn: hse_title
+
+	column hse_incident_number
+		dataType: string
+		lineageTag: 22db79c8-5c3f-4b7c-905a-4ba555dad53d
+		sourceColumn: hse_incident_number
+
+	column hse_actiontype
+		dataType: string
+		lineageTag: 6420c9a6-3b38-4e59-b5df-be70ae6e215e
+		sourceColumn: hse_actiontype
+
+	column hse_priority
+		dataType: string
+		lineageTag: 5f09b93e-6209-4f96-bceb-b7c12943df10
+		sourceColumn: hse_priority
+
+	column hse_owneremail
+		dataType: string
+		lineageTag: d793873c-c11d-48c1-acbe-07151bb06400
+		sourceColumn: hse_owneremail
+
+	column hse_ownername
+		dataType: string
+		lineageTag: db11fb26-230f-4a77-85e4-7045ddfd70f0
+		sourceColumn: hse_ownername
+
+	column hse_duedate
+		dataType: dateTime
+		lineageTag: 3c89ef56-843c-4ff7-9b0c-1e00dfab4ce2
+		sourceColumn: hse_duedate
+
+	column hse_status
+		dataType: string
+		lineageTag: e1508dc3-d298-4972-b17c-225b39998be8
+		sourceColumn: hse_status
+
+	column hse_completedon
+		dataType: dateTime
+		lineageTag: 7e77c7ca-5291-4002-865e-cf416bbf65df
+		sourceColumn: hse_completedon
+
+	column hse_verifiedbyemail
+		dataType: string
+		lineageTag: da1ca76a-d791-41a6-85f1-3444d3422df9
+		sourceColumn: hse_verifiedbyemail
+
+	column hse_verifiedon
+		dataType: dateTime
+		lineageTag: 7f31f37f-c69e-4bef-97bd-a341891680c7
+		sourceColumn: hse_verifiedon
+
+	column hse_createdon
+		dataType: dateTime
+		lineageTag: 08d028cc-981a-4a93-8c75-dca1bb8587e1
+		sourceColumn: hse_createdon
+
+	column AgeBucket =
+			VAR DaysOverdue = DATEDIFF ( hse_correctiveaction[hse_duedate], TODAY (), DAY )
+			RETURN SWITCH ( TRUE (), hse_correctiveaction[hse_status] IN { "Verified closed", "Cancelled" }, "Closed", DaysOverdue <= 0, "Not due", DaysOverdue <= 7, "1-7 days", DaysOverdue <= 14, "8-14 days", DaysOverdue <= 30, "15-30 days", "30+ days" )
+		dataType: string
+		lineageTag: 5679b111-95cb-48f9-8c7c-b11dc543f16b
+
+	partition hse_correctiveaction = m
+		mode: import
+		source = #table({"hse_title","hse_incident_number","hse_actiontype","hse_priority","hse_owneremail","hse_ownername","hse_duedate","hse_status","hse_completedon","hse_verifiedbyemail","hse_verifiedon","hse_createdon"},{{"Replace the damaged ladder","INC-2026-1000","PPE","Medium","hse.supervisor.alx@example.com","Mahmoud Abdelrahman",#date(2026,7,24),"Completed",#datetime(2026,7,18,0,0,0),null,null,#datetime(2026,6,26,8,0,0)},{"Install a fixed guard around the lifting area","INC-2026-1001","Inspection or audit","High","hse.supervisor.brg@example.com","Karim Mostafa",#date(2026,8,2),"In progress",null,null,null,#datetime(2026,7,2,8,0,0)},{"Update the written work procedure and approve it","INC-2026-1002","Administrative control","Critical","hse.supervisor.alx@example.com","Mahmoud Abdelrahman",#date(2026,12,16),"Open",null,null,null,#datetime(2026,11,19,15,15,0)},{"Issue additional PPE","INC-2026-1003","PPE","Low","hse.supervisor.alx@example.com","Mahmoud Abdelrahman",#date(2026,10,11),"Open",null,null,null,#datetime(2026,9,7,8,15,0)},{"Train the shift on manual handling","INC-2026-1004","Procedure or document","Medium","hse.supervisor.brg@example.com","Karim Mostafa",#date(2026,10,14),"Verified closed",#datetime(2026,10,18,0,0,0),"hse.officer@example.com",#datetime(2026,10,18,0,0,0),#datetime(2026,9,3,14,30,0)},{"Install a fixed guard around the lifting area","INC-2026-1005","Inspection or audit","Critical","hse.officer@example.com","Sara Fouad",#date(2026,8,8),"Open",null,null,null,#datetime(2026,7,19,10,30,0)},{"Issue additional PPE","INC-2026-1006","PPE","High","hse.officer@example.com","Sara Fouad",#date(2026,11,20),"Verified closed",#datetime(2026,11,16,0,0,0),"hse.officer@example.com",#datetime(2026,11,16,0,0,0),#datetime(2026,11,12,10,45,0)},{"Train the shift on manual handling","INC-2026-1007","Procedure or document","Medium","hse.officer@example.com","Sara Fouad",#date(2026,9,6),"In progress",null,null,null,#datetime(2026,8,3,8,15,0)},{"Issue additional PPE","INC-2026-1008","Procedure or document","Critical","hse.supervisor.alx@example.com","Mahmoud Abdelrahman",#date(2026,11,14),"Verified closed",#datetime(2026,11,13,0,0,0),"hse.officer@example.com",#datetime(2026,11,13,0,0,0),#datetime(2026,11,2,15,30,0)},{"Issue additional PPE","INC-2026-1009","Inspection or audit","High","hse.officer@example.com","Sara Fouad",#date(2026,9,10),"Completed",#datetime(2026,9,18,0,0,0),null,null,#datetime(2026,8,29,8,15,0)},{"Replace the damaged ladder","INC-2026-1010","PPE","High","hse.officer@example.com","Sara Fouad",#date(2026,12,20),"Open",null,null,null,#datetime(2026,11,22,9,15,0)},{"Replace the damaged ladder","INC-2026-1011","Inspection or audit","Critical","hse.supervisor.brg@example.com","Karim Mostafa",#date(2026,8,24),"Verified closed",#datetime(2026,8,22,0,0,0),"hse.officer@example.com",#datetime(2026,8,22,0,0,0),#datetime(2026,8,12,14,0,0)},{"Install a fixed guard around the lifting area","INC-2026-1012","PPE","Medium","hse.officer@example.com","Sara Fouad",#date(2026,11,8),"Completed",#datetime(2026,11,4,0,0,0),null,null,#datetime(2026,10,23,11,30,0)},{"Add panels to the electrical inspection route","INC-2026-1013","PPE","High","hse.supervisor.alx@example.com","Mahmoud Abdelrahman",#date(2026,9,1),"Completed",#datetime(2026,9,1,0,0,0),null,null,#datetime(2026,8,22,8,45,0)},{"Install a fixed guard around the lifting area","INC-2026-1014","Administrative control","Medium","hse.supervisor.alx@example.com","Mahmoud Abdelrahman",#date(2026,7,25),"Completed",#datetime(2026,8,1,0,0,0),null,null,#datetime(2026,7,7,10,0,0)},{"Replace the damaged ladder","INC-2026-1015","Training","High","hse.supervisor.brg@example.com","Karim Mostafa",#date(2026,7,11),"Verified closed",#datetime(2026,7,15,0,0,0),"hse.officer@example.com",#datetime(2026,7,15,0,0,0),#datetime(2026,6,20,12,30,0)},{"Install a fixed guard around the lifting area","INC-2026-1016","Administrative control","Low","hse.supervisor.alx@example.com","Mahmoud Abdelrahman",#date(2026,9,4),"Completed",#datetime(2026,9,5,0,0,0),null,null,#datetime(2026,7,25,13,30,0)},{"Install a fixed guard around the lifting area","INC-2026-1017","Inspection or audit","Medium","hse.supervisor.alx@example.com","Mahmoud Abdelrahman",#date(2026,8,31),"Verified closed",#datetime(2026,9,5,0,0,0),"hse.officer@example.com",#datetime(2026,9,5,0,0,0),#datetime(2026,7,25,8,45,0)},{"Train the shift on manual handling","INC-2026-1018","Engineering control","Low","hse.supervisor.alx@example.com","Mahmoud Abdelrahman",#date(2026,11,7),"Completed",#datetime(2026,11,10,0,0,0),null,null,#datetime(2026,9,27,9,0,0)},{"Clear and re-organise the storage area","INC-2026-1019","Engineering control","High","hse.supervisor.brg@example.com","Karim Mostafa",#date(2026,7,19),"Reopened",null,null,null,#datetime(2026,6,28,11,30,0)},{"Add panels to the electrical inspection route","INC-2026-1020","Inspection or audit","Low","hse.officer@example.com","Sara Fouad",#date(2026,7,29),"In progress",null,null,null,#datetime(2026,6,18,7,0,0)},{"Add panels to the electrical inspection route","INC-2026-1021","Administrative control","High","hse.officer@example.com","Sara Fouad",#date(2026,9,9),"In progress",null,null,null,#datetime(2026,7,30,15,15,0)},{"Add panels to the electrical inspection route","INC-2026-1022","Engineering control","Critical","hse.supervisor.alx@example.com","Mahmoud Abdelrahman",#date(2026,12,1),"Completed",#datetime(2026,12,13,0,0,0),null,null,#datetime(2026,11,4,10,0,0)},{"Clear and re-organise the storage area","INC-2026-1023","Procedure or document","Medium","hse.supervisor.alx@example.com","Mahmoud Abdelrahman",#date(2026,6,20),"Verified closed",#datetime(2026,6,28,0,0,0),"hse.officer@example.com",#datetime(2026,6,28,0,0,0),#datetime(2026,6,4,7,0,0)}})
+

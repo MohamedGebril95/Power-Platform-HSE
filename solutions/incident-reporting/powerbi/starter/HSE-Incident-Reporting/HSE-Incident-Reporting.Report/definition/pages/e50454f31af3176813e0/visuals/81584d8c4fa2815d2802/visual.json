@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "81584d8c4fa2815d2802",
+  "position": {
+    "x": 950,
+    "y": 20,
+    "z": 1000,
+    "height": 90,
+    "width": 290,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_incident"
+                    }
+                  },
+                  "Property": "Avg days to close"
+                }
+              },
+              "queryRef": "hse_incident.Avg days to close",
+              "nativeQueryRef": "Avg days to close"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Avg days to close'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

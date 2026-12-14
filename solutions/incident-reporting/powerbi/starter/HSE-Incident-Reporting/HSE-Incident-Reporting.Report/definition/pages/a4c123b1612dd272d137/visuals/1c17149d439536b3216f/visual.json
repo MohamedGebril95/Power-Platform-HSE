@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "1c17149d439536b3216f",
+  "position": {
+    "x": 20,
+    "y": 16,
+    "z": 1000,
+    "height": 46,
+    "width": 1240,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_incident"
+                    }
+                  },
+                  "Property": "Sample data label"
+                }
+              },
+              "queryRef": "hse_incident.Sample data label",
+              "nativeQueryRef": "Sample data label"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

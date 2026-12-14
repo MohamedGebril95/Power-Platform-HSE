@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "2ea68ef786e4d3cea27d",
+  "position": {
+    "x": 20,
+    "y": 20,
+    "z": 1000,
+    "height": 90,
+    "width": 290,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_incident"
+                    }
+                  },
+                  "Property": "Open actions"
+                }
+              },
+              "queryRef": "hse_incident.Open actions",
+              "nativeQueryRef": "Open actions"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Open actions'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

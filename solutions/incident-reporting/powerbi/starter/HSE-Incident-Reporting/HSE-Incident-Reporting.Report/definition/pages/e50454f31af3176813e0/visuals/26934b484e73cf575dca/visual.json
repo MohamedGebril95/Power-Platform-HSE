@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "26934b484e73cf575dca",
+  "position": {
+    "x": 330,
+    "y": 20,
+    "z": 1000,
+    "height": 90,
+    "width": 290,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hse_incident"
+                    }
+                  },
+                  "Property": "Overdue actions"
+                }
+              },
+              "queryRef": "hse_incident.Overdue actions",
+              "nativeQueryRef": "Overdue actions"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Overdue actions'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

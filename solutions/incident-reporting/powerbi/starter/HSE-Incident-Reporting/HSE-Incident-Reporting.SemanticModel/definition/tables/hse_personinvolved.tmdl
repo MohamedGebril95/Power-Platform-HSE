@@ -1,0 +1,53 @@
+/// SAMPLE DATA - generated for the starter kit, not a real site
+table hse_personinvolved
+	lineageTag: af203d01-59fd-4fca-82f3-762d2207b90a
+
+	column hse_name
+		dataType: string
+		lineageTag: 1f0c9836-3876-4467-801a-d793eaa00bb8
+		sourceColumn: hse_name
+
+	column hse_incident_number
+		dataType: string
+		lineageTag: 58bd5611-15e7-4249-afec-cf453b8adda3
+		sourceColumn: hse_incident_number
+
+	column hse_personname
+		dataType: string
+		lineageTag: 774011fc-a67d-462e-8255-65d29c4272da
+		sourceColumn: hse_personname
+
+	column hse_role
+		dataType: string
+		lineageTag: 7d491477-80d4-483a-ad08-1a6acd6b3696
+		sourceColumn: hse_role
+
+	column hse_bodypart
+		dataType: string
+		lineageTag: 91ad6f24-fe67-4e38-a2d2-3af4b02fac5f
+		sourceColumn: hse_bodypart
+
+	column hse_injurytype
+		dataType: string
+		lineageTag: 8142ef3f-d938-40f0-bbc9-80c837fd527f
+		sourceColumn: hse_injurytype
+
+	column hse_treatment
+		dataType: string
+		lineageTag: 1645b1f5-9794-4f61-882e-607b107f309d
+		sourceColumn: hse_treatment
+
+	column hse_dayslost
+		dataType: int64
+		lineageTag: ca2093f1-81c4-4fdb-9683-6ce52032bc91
+		sourceColumn: hse_dayslost
+
+	column hse_returntowork
+		dataType: dateTime
+		lineageTag: 9fe111f7-f77d-4dd9-982c-9a5966efc95d
+		sourceColumn: hse_returntowork
+
+	partition hse_personinvolved = m
+		mode: import
+		source = #table({"hse_name","hse_incident_number","hse_personname","hse_role","hse_bodypart","hse_injurytype","hse_treatment","hse_dayslost","hse_returntowork"},{{"INC-2026-1001 person 1","INC-2026-1001","(withheld in sample data)","Employee","Back","Burn","Medical treatment",5,null},{"INC-2026-1003 person 1","INC-2026-1003","(withheld in sample data)","Contractor","Hand or finger","Bruise or contusion","Medical treatment",0,null},{"INC-2026-1006 person 1","INC-2026-1006","(withheld in sample data)","Employee","Foot","Burn","Medical treatment",0,null},{"INC-2026-1006 person 2","INC-2026-1006","(withheld in sample data)","Employee","Back","Sprain or strain","Hospital",0,null},{"INC-2026-1008 person 1","INC-2026-1008","(withheld in sample data)","Employee","Eye","Bruise or contusion","First aid",2,null},{"INC-2026-1008 person 2","INC-2026-1008","(withheld in sample data)","Employee","Foot","Burn","Lost time",5,null},{"INC-2026-1011 person 1","INC-2026-1011","(withheld in sample data)","Contractor","Leg","Cut or laceration","Hospital",2,null},{"INC-2026-1013 person 1","INC-2026-1013","(withheld in sample data)","Visitor","Leg","Burn","Hospital",5,null},{"INC-2026-1016 person 1","INC-2026-1016","(withheld in sample data)","Employee","Eye","Sprain or strain","First aid",0,null},{"INC-2026-1018 person 1","INC-2026-1018","(withheld in sample data)","Visitor","Hand or finger","Sprain or strain","Hospital",3,null},{"INC-2026-1021 person 1","INC-2026-1021","(withheld in sample data)","Employee","Multiple","Cut or laceration","First aid",0,null},{"INC-2026-1023 person 1","INC-2026-1023","(withheld in sample data)","Contractor","Eye","Sprain or strain","Lost time",0,null},{"INC-2026-1026 person 1","INC-2026-1026","(withheld in sample data)","Employee","Multiple","Burn","Lost time",3,null},{"INC-2026-1028 person 1","INC-2026-1028","(withheld in sample data)","Employee","Foot","Bruise or contusion","Lost time",0,null}})
+

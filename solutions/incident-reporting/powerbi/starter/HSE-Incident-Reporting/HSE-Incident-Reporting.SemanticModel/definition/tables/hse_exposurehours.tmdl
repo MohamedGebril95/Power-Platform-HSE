@@ -1,0 +1,38 @@
+/// SAMPLE DATA - generated for the starter kit, not a real site
+table hse_exposurehours
+	lineageTag: d1088caa-02d9-4ab1-8d38-f09744a72c86
+
+	column hse_name
+		dataType: string
+		lineageTag: 45e0a057-a993-442b-a0f8-647982450767
+		sourceColumn: hse_name
+
+	column hse_site_code
+		dataType: string
+		lineageTag: 5cd502e0-bcd2-4e0b-8c50-6a6377bc2e34
+		sourceColumn: hse_site_code
+
+	column hse_month
+		dataType: dateTime
+		lineageTag: d3bb8651-f026-4845-8cb2-2f823adff16d
+		sourceColumn: hse_month
+
+	column hse_hoursworked
+		dataType: int64
+		lineageTag: c034f92b-9314-4e38-a5b7-536c1f7bbe0f
+		sourceColumn: hse_hoursworked
+
+	column hse_contractorhours
+		dataType: int64
+		lineageTag: 94f2b6d6-c59b-4aa8-829e-6009adfd20eb
+		sourceColumn: hse_contractorhours
+
+	column hse_headcount
+		dataType: int64
+		lineageTag: fa40ce13-76d7-4c94-8e33-6593f40d296b
+		sourceColumn: hse_headcount
+
+	partition hse_exposurehours = m
+		mode: import
+		source = #table({"hse_name","hse_site_code","hse_month","hse_hoursworked","hse_contractorhours","hse_headcount"},{{"ALX-01 2026-06","ALX-01",#date(2026,6,1),32190,6176,74},{"BRG-02 2026-06","BRG-02",#date(2026,6,1),23626,7447,63},{"ALM-03 2026-06","ALM-03",#date(2026,6,1),32096,6213,135},{"ALX-01 2026-07","ALX-01",#date(2026,7,1),28493,3684,68},{"BRG-02 2026-07","BRG-02",#date(2026,7,1),25507,4597,84},{"ALM-03 2026-07","ALM-03",#date(2026,7,1),30086,3639,115},{"ALX-01 2026-08","ALX-01",#date(2026,8,1),23245,6165,98},{"BRG-02 2026-08","BRG-02",#date(2026,8,1),25386,7607,117},{"ALM-03 2026-08","ALM-03",#date(2026,8,1),24701,5582,69},{"ALX-01 2026-09","ALX-01",#date(2026,9,1),23490,8061,83},{"BRG-02 2026-09","BRG-02",#date(2026,9,1),25241,7757,130},{"ALM-03 2026-09","ALM-03",#date(2026,9,1),36281,7138,120},{"ALX-01 2026-10","ALX-01",#date(2026,10,1),35778,5934,104},{"BRG-02 2026-10","BRG-02",#date(2026,10,1),27394,6865,132},{"ALM-03 2026-10","ALM-03",#date(2026,10,1),26876,8586,61},{"ALX-01 2026-11","ALX-01",#date(2026,11,1),24263,4245,99},{"BRG-02 2026-11","BRG-02",#date(2026,11,1),25010,5275,110},{"ALM-03 2026-11","ALM-03",#date(2026,11,1),35861,6292,139}})
+
